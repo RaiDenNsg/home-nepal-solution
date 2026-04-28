@@ -75,7 +75,7 @@ const Quote = () => {
     <>
       <SEO
         title="Get a Free Quote | Home Nepal Solution"
-        description="Request a free, no-obligation quote for your construction, interior, or smart home project in Kathmandu and Bhaktapur."
+        description="Request a free, no-obligation quote for your construction, interior, or roofing project in Kathmandu and Bhaktapur."
       />
       <PageHero title="Get a Free Quote" subtitle="Tell us about your project — we'll respond within 24 hours." breadcrumb="Get a Quote" />
 

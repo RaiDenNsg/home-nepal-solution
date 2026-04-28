@@ -11,22 +11,21 @@ const filters = [
   { id: "structural", label: "Structural" },
   { id: "interior", label: "Interior" },
   { id: "roofing", label: "Roofing" },
-  { id: "smart", label: "Smart Home" },
 ];
 
 const projects = [
   { title: "Modern Family Home", location: "Baluwatar, KTM", category: "structural" },
   { title: "Luxury Modular Kitchen", location: "Patan, Lalitpur", category: "interior" },
   { title: "UPVC Roof Installation", location: "Bhaktapur", category: "roofing" },
-  { title: "Smart Lighting System", location: "Maharajgunj, KTM", category: "smart" },
   { title: "RCC Multi-storey Build", location: "Sano Thimi", category: "structural" },
   { title: "3D Living Room Design", location: "Jawalakhel", category: "interior" },
   { title: "Polycarbonate Carport", location: "Suryabinayak", category: "roofing" },
-  { title: "Smart Home Hub Setup", location: "Naxal, KTM", category: "smart" },
   { title: "Toughened Glass Façade", location: "Durbarmarg", category: "structural" },
   { title: "Epoxy Floor Finishing", location: "Thapathali", category: "interior" },
   { title: "Waterproofing Project", location: "Kapan, KTM", category: "roofing" },
-  { title: "Voice-Controlled Home", location: "Bhaisepati", category: "smart" },
+  { title: "Rooftop Stair Enclosure", location: "Maharajgunj, KTM", category: "structural" },
+  { title: "Luxury Bedroom Makeover", location: "Bhaisepati", category: "interior" },
+  { title: "Terrace Waterproofing", location: "Lalitpur", category: "roofing" },
 ];
 
 const Gallery = () => {
@@ -37,7 +36,7 @@ const Gallery = () => {
     <>
       <SEO
         title="Projects & Gallery | Home Nepal Solution"
-        description="Browse our completed construction, interior, roofing and smart home projects across Kathmandu and Bhaktapur."
+        description="Browse our completed construction, interior, and roofing projects across Kathmandu and Bhaktapur."
       />
       <PageHero title="Our Projects" subtitle="Real homes. Real craftsmanship. Real results." breadcrumb="Projects" />
 

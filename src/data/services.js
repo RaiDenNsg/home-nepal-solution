@@ -43,7 +43,7 @@ export const serviceCategories = [
     color: "accent",
     services: [
       { name: "2D & 3D Interior Design", desc: "Photorealistic 3D visualizations before we build.", icon: PaintBucket },
-      { name: "Modular Kitchen", desc: "Custom modular kitchens with smart storage.", icon: ChefHat },
+      { name: "Modular Kitchen", desc: "Custom modular kitchens with clever storage.", icon: ChefHat },
       { name: "Tiles & Flooring", desc: "Tile, marble, vinyl, and laminate flooring.", icon: Grid3x3 },
       { name: "Epoxy Flooring", desc: "Seamless industrial-grade epoxy floor finishing.", icon: Droplets },
     ],
@@ -56,7 +56,7 @@ export const serviceCategories = [
     short: "Reliable electrical and plumbing by certified pros.",
     color: "primary",
     services: [
-      { name: "Electrical Works", desc: "Full-house wiring, panels, and smart switches.", icon: Zap },
+      { name: "Electrical Works", desc: "Full-house wiring and panel installations.", icon: Zap },
       { name: "Plumbing Services", desc: "Pipe fitting, water systems, and bathroom plumbing.", icon: Wrench },
     ],
   },

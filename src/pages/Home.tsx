@@ -50,7 +50,7 @@ const Home = () => {
     <>
       <SEO
         title="Home Nepal Solution | Construction & Home Services in Kathmandu"
-        description="Professional home renovation, construction, interior design and smart home services across Kathmandu and Bhaktapur. Build better. Live smarter."
+        description="Professional home renovation, construction, interior design and roofing services across Kathmandu and Bhaktapur. Built for quality, comfort, and durability."
       />
 
       {/* HERO */}
@@ -64,7 +64,7 @@ const Home = () => {
               Your Home Deserves <span className="text-gradient-gold">Expert Care</span>
             </h1>
             <p className="mt-5 text-lg text-muted-foreground max-w-xl leading-relaxed">
-              Professional home renovation, construction & smart home services. From structural builds to 3D interior design — we deliver excellence every time.
+              Professional home renovation, construction, and interior services. From structural builds to 3D interior design — we deliver excellence every time.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild variant="hero" size="lg">

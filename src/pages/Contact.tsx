@@ -40,7 +40,7 @@ const Contact = () => {
     <>
       <SEO
         title="Contact Us | Home Nepal Solution"
-        description="Get in touch with Home Nepal Solution for construction, interior, roofing or smart home services in Kathmandu and Bhaktapur."
+        description="Get in touch with Home Nepal Solution for construction, interior, roofing, or finishing services in Kathmandu and Bhaktapur."
       />
       <PageHero title="Contact Us" subtitle="We'd love to hear about your project." breadcrumb="Contact" />
 

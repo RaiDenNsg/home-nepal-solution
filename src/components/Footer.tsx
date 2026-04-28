@@ -9,9 +9,9 @@ export const Footer = () => {
       <div className="container mx-auto py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <Logo variant="light" />
-          <p className="mt-4 font-heading font-semibold text-accent">Build better. Live smarter.</p>
+          <p className="mt-4 font-heading font-semibold text-accent">Build better. Live stronger.</p>
           <p className="mt-3 text-sm text-primary-foreground/80 leading-relaxed">
-            Professional home renovation, construction & smart home services across Kathmandu and Bhaktapur.
+            Professional home renovation, construction, interior, and roofing services across Kathmandu and Bhaktapur.
           </p>
           <div className="flex gap-3 mt-5">
             {[

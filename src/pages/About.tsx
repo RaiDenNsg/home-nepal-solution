@@ -6,7 +6,7 @@ import { PageHero } from "@/components/PageHero";
 const values = [
   { icon: Award, title: "Quality", desc: "Premium materials, certified craftsmanship, no compromises." },
   { icon: ShieldCheck, title: "Trust", desc: "Honest pricing, clear communication, lasting relationships." },
-  { icon: Lightbulb, title: "Innovation", desc: "Modern techniques, smart-home tech, sustainable solutions." },
+  { icon: Lightbulb, title: "Innovation", desc: "Modern techniques, sustainable methods, and efficient solutions." },
   { icon: Heart, title: "Customer First", desc: "Your vision and satisfaction guide every decision we make." },
 ];
 
@@ -36,7 +36,7 @@ const About = () => (
             Founded in Kathmandu in 2017, Home Nepal Solution started with a simple belief: every Nepali family deserves a home built with skill, integrity, and care. What began as a small structural team has grown into a complete home-services company serving Kathmandu and Bhaktapur.
           </p>
           <p className="mt-4 text-muted-foreground leading-relaxed">
-            Today, we've delivered 500+ projects — from full-scale RCC structures to elegant modular kitchens and modern smart-home installations. Our team of certified engineers, designers, and craftsmen treat every project as their own.
+            Today, we've delivered 500+ projects — from full-scale RCC structures to elegant modular kitchens and refined finishing work. Our team of certified engineers, designers, and craftsmen treat every project as their own.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-4">
             <div><div className="text-3xl font-bold text-primary font-heading">500+</div><div className="text-xs text-muted-foreground mt-1">Projects Delivered</div></div>
