@@ -3,7 +3,7 @@ import logoImage from "@/assets/logo.png";
 
 export const Logo = ({ variant = "dark" }: { variant?: "dark" | "light" }) => {
   return (
-    <Link to="/" className="flex items-center gap-3 group" aria-label="Home Nepal Solution home">
+    <Link to="/" className="flex items-start gap-0 group -ml-6 -mt-1 md:ml-0 md:mt-0" aria-label="Home Nepal Solution home">
       <img
         src={logoImage}
         alt="Home Nepal Solution logo"
@@ -15,6 +15,7 @@ export const Logo = ({ variant = "dark" }: { variant?: "dark" | "light" }) => {
           height: "60px",
           objectFit: "contain",
           display: "block",
+          marginLeft: "0",
           border: "none",
           background: "transparent",
         }}
