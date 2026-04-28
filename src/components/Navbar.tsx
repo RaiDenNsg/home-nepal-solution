@@ -31,7 +31,7 @@ export const Navbar = () => {
         scrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-card" : "bg-background/60 backdrop-blur-sm"
       }`}
     >
-      <nav className="sticky top-0 z-50 flex items-center justify-between h-20 w-full max-w-full px-[5%]" aria-label="Main navigation">
+      <nav className="sticky top-0 z-50 flex w-full max-w-full items-center justify-between h-20 px-[5%]" aria-label="Main navigation">
         <Logo />
 
         <ul className="hidden lg:flex items-center gap-8">
@@ -69,7 +69,7 @@ export const Navbar = () => {
         </div>
 
         <button
-          className="lg:hidden p-2 rounded-md text-primary hover:bg-muted transition-smooth"
+          className="lg:hidden shrink-0 p-2 rounded-md text-primary hover:bg-muted transition-smooth"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
           aria-expanded={open}
