@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Home Nepal Solution Design System
+ * Brand: Cyan #00B4D8, Navy #1B3A6B, Gold #F5A623
+ * All colors HSL.
+ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 60% 14%;
+
+    --surface: 200 27% 97%; /* light gray #F8FAFB */
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 60% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 60% 14%;
+
+    /* Navy */
+    --primary: 215 59% 27%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 215 59% 40%;
+
+    /* Cyan */
+    --secondary: 192 100% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Gold */
+    --accent: 36 91% 55%;
+    --accent-foreground: 215 60% 14%;
+
+    --muted: 200 27% 95%;
+    --muted-foreground: 215 16% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 192 100% 42%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(192 100% 95%) 0%, hsl(36 91% 95%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(215 59% 27%) 0%, hsl(215 59% 35%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(36 91% 55%), hsl(36 91% 65%));
+
+    --shadow-card: 0 4px 20px -8px hsl(215 59% 27% / 0.1);
+    --shadow-elegant: 0 10px 40px -10px hsl(192 100% 42% / 0.25);
+    --shadow-gold: 0 8px 30px -10px hsl(36 91% 55% / 0.4);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 60% 8%;
+    --foreground: 0 0% 98%;
+    --card: 215 60% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 215 60% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 192 100% 42%;
+    --primary-foreground: 215 60% 8%;
+    --secondary: 215 59% 27%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 30% 18%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 36 91% 55%;
+    --accent-foreground: 215 60% 8%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 30% 20%;
+    --input: 215 30% 20%;
+    --ring: 192 100% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-cta { background: var(--gradient-cta); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .transition-smooth { transition: var(--transition-smooth); }
+}
