@@ -15,18 +15,18 @@ const filters = [
 ];
 
 const projects = [
-  { title: "Modern Family Home", location: "Baluwatar, KTM", category: "structural", emoji: "🏠" },
-  { title: "Luxury Modular Kitchen", location: "Patan, Lalitpur", category: "interior", emoji: "🍽️" },
-  { title: "UPVC Roof Installation", location: "Bhaktapur", category: "roofing", emoji: "🏗️" },
-  { title: "Smart Lighting System", location: "Maharajgunj, KTM", category: "smart", emoji: "💡" },
-  { title: "RCC Multi-storey Build", location: "Sano Thimi", category: "structural", emoji: "🏢" },
-  { title: "3D Living Room Design", location: "Jawalakhel", category: "interior", emoji: "🛋️" },
-  { title: "Polycarbonate Carport", location: "Suryabinayak", category: "roofing", emoji: "🚗" },
-  { title: "Smart Home Hub Setup", location: "Naxal, KTM", category: "smart", emoji: "📱" },
-  { title: "Toughened Glass Façade", location: "Durbarmarg", category: "structural", emoji: "🪟" },
-  { title: "Epoxy Floor Finishing", location: "Thapathali", category: "interior", emoji: "✨" },
-  { title: "Waterproofing Project", location: "Kapan, KTM", category: "roofing", emoji: "💧" },
-  { title: "Voice-Controlled Home", location: "Bhaisepati", category: "smart", emoji: "🎙️" },
+  { title: "Modern Family Home", location: "Baluwatar, KTM", category: "structural" },
+  { title: "Luxury Modular Kitchen", location: "Patan, Lalitpur", category: "interior" },
+  { title: "UPVC Roof Installation", location: "Bhaktapur", category: "roofing" },
+  { title: "Smart Lighting System", location: "Maharajgunj, KTM", category: "smart" },
+  { title: "RCC Multi-storey Build", location: "Sano Thimi", category: "structural" },
+  { title: "3D Living Room Design", location: "Jawalakhel", category: "interior" },
+  { title: "Polycarbonate Carport", location: "Suryabinayak", category: "roofing" },
+  { title: "Smart Home Hub Setup", location: "Naxal, KTM", category: "smart" },
+  { title: "Toughened Glass Façade", location: "Durbarmarg", category: "structural" },
+  { title: "Epoxy Floor Finishing", location: "Thapathali", category: "interior" },
+  { title: "Waterproofing Project", location: "Kapan, KTM", category: "roofing" },
+  { title: "Voice-Controlled Home", location: "Bhaisepati", category: "smart" },
 ];
 
 const Gallery = () => {
@@ -69,9 +69,11 @@ const Gallery = () => {
                   transition={{ duration: 0.3, delay: i * 0.03 }}
                   className="group relative rounded-2xl overflow-hidden border border-border shadow-card hover:shadow-elegant transition-smooth"
                 >
-                  <div className="aspect-[4/3] bg-gradient-hero flex items-center justify-center text-7xl">
-                    <span aria-hidden>{p.emoji}</span>
-                  </div>
+                  <img
+                    src="https://placehold.co/400x300/E8F4FD/1B3A6B"
+                    alt={`${p.title} - ${p.category} project in ${p.location}`}
+                    className="aspect-[4/3] object-cover"
+                  />
                   <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-semibold px-3 py-1 rounded-full capitalize">
                     {p.category}
                   </div>
