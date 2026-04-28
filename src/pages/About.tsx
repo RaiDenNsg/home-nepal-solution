@@ -45,12 +45,11 @@ const About = () => (
           </div>
         </motion.div>
         <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative">
-          <div className="aspect-[4/3] rounded-2xl bg-gradient-hero border border-border shadow-elegant flex items-center justify-center overflow-hidden">
-            <div className="text-center p-8">
-              <div className="text-7xl">🏗️</div>
-              <p className="mt-4 font-heading font-bold text-primary text-xl">Building Nepal, one home at a time.</p>
-            </div>
-          </div>
+          <img
+            src="https://placehold.co/500x400/E8F4FD/1B3A6B"
+            alt="Home Nepal Solution - Building Better Homes"
+            className="aspect-[4/3] rounded-2xl border border-border shadow-elegant object-cover w-full"
+          />
         </motion.div>
       </div>
     </section>
