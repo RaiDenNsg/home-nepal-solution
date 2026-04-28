@@ -27,11 +27,11 @@ export const Navbar = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-smooth ${
+      className={`w-full transition-smooth ${
         scrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-card" : "bg-background/60 backdrop-blur-sm"
       }`}
     >
-      <nav className="container mx-auto flex items-center justify-between h-20" aria-label="Main navigation">
+      <nav className="sticky top-0 z-50 flex items-center justify-between h-20 w-full max-w-full px-[5%]" aria-label="Main navigation">
         <Logo />
 
         <ul className="hidden lg:flex items-center gap-8">
@@ -87,7 +87,7 @@ export const Navbar = () => {
             transition={{ duration: 0.25 }}
             className="lg:hidden overflow-hidden border-t border-border bg-background"
           >
-            <ul className="container mx-auto py-4 flex flex-col gap-1">
+            <ul className="w-full max-w-full px-[5%] py-4 flex flex-col gap-1">
               {links.map((l) => (
                 <li key={l.to}>
                   <NavLink
