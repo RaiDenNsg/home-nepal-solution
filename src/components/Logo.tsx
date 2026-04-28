@@ -9,14 +9,23 @@ export const Logo = ({ variant = "dark" }: { variant?: "dark" | "light" }) => {
 
   return (
     <Link to="/" className="flex items-center gap-3 group" aria-label="Home Nepal Solution home">
-      <div className="w-11 h-11 rounded-xl bg-gradient-cta flex items-center justify-center shadow-elegant group-hover:scale-105 transition-smooth overflow-hidden">
+      <div className="flex items-center justify-center group-hover:scale-105 transition-smooth">
         {!imageError ? (
           <img
             src={logoImage}
             alt="Home Nepal Solution logo"
-            width={40}
-            height={40}
+            width={45}
+            height={45}
             className="object-contain"
+            style={{
+              width: "45px",
+              height: "45px",
+              objectFit: "contain",
+              border: "none",
+              outline: "none",
+              borderRadius: 0,
+              background: "transparent",
+            }}
             onError={() => setImageError(true)}
           />
         ) : (
