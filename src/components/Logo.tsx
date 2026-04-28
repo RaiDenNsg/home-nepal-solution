@@ -15,7 +15,7 @@ export const Logo = ({ variant = "dark" }: { variant?: "dark" | "light" }) => {
           height: "60px",
           objectFit: "contain",
           display: "block",
-          marginLeft: "0",
+          marginLeft: "-8px",
           border: "none",
           background: "transparent",
         }}
