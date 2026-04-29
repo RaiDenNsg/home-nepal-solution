@@ -32,7 +32,7 @@ export async function submitQuote(data: {
   phone?: string
   email?: string
   location?: string
-  services?: string
+  services?: string[]
   budget_range?: string
   timeline?: string
   description?: string

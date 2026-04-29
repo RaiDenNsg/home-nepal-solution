@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { serviceCategories } from "@/data/services";
+import { submitQuote } from "@/lib/api";
 
 const step1Schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
@@ -40,13 +41,14 @@ const timelines = ["ASAP (within 2 weeks)", "Within 1 month", "1–3 months", "3
 const Quote = () => {
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const form = useForm<QuoteData>({
     resolver: zodResolver(fullSchema),
     mode: "onTouched",
     defaultValues: { services: [], website: "" },
   });
-  const { register, handleSubmit, trigger, watch, setValue, formState: { errors } } = form;
+  const { register, handleSubmit, trigger, watch, setValue, formState: { errors, isSubmitting } } = form;
 
   const selectedServices = watch("services") || [];
 
@@ -58,8 +60,25 @@ const Quote = () => {
     if (ok) setStep((s) => Math.min(3, s + 1));
   };
 
-  const onSubmit = async (_data: QuoteData) => {
-    await new Promise((r) => setTimeout(r, 800));
+  const onSubmit = async (data: QuoteData) => {
+    setSubmitError(null);
+
+    const result = await submitQuote({
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+      location: data.district,
+      services: data.services,
+      budget_range: data.budget,
+      timeline: data.timeline,
+      description: data.description,
+    });
+
+    if (!result.success) {
+      setSubmitError("Something went wrong. Please try again.");
+      return;
+    }
+
     setDone(true);
   };
 
@@ -215,11 +234,15 @@ const Quote = () => {
                       Next <ArrowRight className="w-4 h-4" />
                     </Button>
                   ) : (
-                    <Button type="submit" variant="gold">
-                      Submit Request <Check className="w-4 h-4" />
+                    <Button type="submit" variant="gold" disabled={isSubmitting}>
+                      {isSubmitting ? "Sending..." : <>Submit Request <Check className="w-4 h-4" /></>}
                     </Button>
                   )}
                 </div>
+
+                {submitError && (
+                  <p className="mt-4 text-sm text-red-700 bg-red-50 rounded-lg p-3">{submitError}</p>
+                )}
               </form>
             </div>
           )}
