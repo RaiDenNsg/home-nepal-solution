@@ -30,7 +30,7 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChanged(async (session) => {
+    } = supabase.auth.onAuthStateChange(async (session) => {
       setIsAuthenticated(!!session);
     });
 
