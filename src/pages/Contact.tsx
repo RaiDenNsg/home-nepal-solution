@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { serviceCategories } from "@/data/services";
+import { submitContact } from "@/lib/api";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
@@ -24,16 +25,35 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 const Contact = () => {
-  const [submitted, setSubmitted] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise((r) => setTimeout(r, 700));
-    setSubmitted(true);
+  const onSubmit = async (data: FormData) => {
+    setFeedback(null);
+
+    const result = await submitContact({
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+      service_category: data.service,
+      message: data.message,
+    });
+
+    if (!result.success) {
+      setFeedback({
+        type: "error",
+        message: "Something went wrong. Please try again or call us directly.",
+      });
+      return;
+    }
+
     reset();
-    setTimeout(() => setSubmitted(false), 6000);
+    setFeedback({
+      type: "success",
+      message: "Thank you! We'll get back to you within 24 hours.",
+    });
   };
 
   return (
@@ -126,9 +146,17 @@ const Contact = () => {
               {isSubmitting ? "Sending..." : <>Send Message <Send className="w-4 h-4" /></>}
             </Button>
 
-            {submitted && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 bg-green-50 text-green-700 p-3 rounded-lg text-sm">
-                <CheckCircle2 className="w-5 h-5" /> Thanks! We'll get back to you within 24 hours.
+            {feedback && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`flex items-center gap-2 p-3 rounded-lg text-sm ${
+                  feedback.type === "success"
+                    ? "bg-green-50 text-green-700"
+                    : "bg-red-50 text-red-700"
+                }`}
+              >
+                <CheckCircle2 className="w-5 h-5" /> {feedback.message}
               </motion.div>
             )}
           </motion.form>
