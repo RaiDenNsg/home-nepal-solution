@@ -54,7 +54,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'Home Nepal Solution <notifications@yourdomain.com>',
+        from: 'Home Nepal Solution <onboarding@resend.dev>',
         to: [ADMIN_EMAIL],
         subject,
         html,
