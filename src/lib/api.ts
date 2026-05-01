@@ -2,6 +2,16 @@ import { supabase } from './supabase'
 
 type Result = { success: true } | { success: false; error: any }
 
+const notifyAdmin = async (type: 'contact' | 'quote', data: any) => {
+  try {
+    await supabase.functions.invoke('notify-admin', {
+      body: { type, data }
+    })
+  } catch (err) {
+    console.error('Notification failed:', err)
+  }
+}
+
 export async function submitContact(data: {
   name: string
   phone?: string
@@ -19,8 +29,9 @@ export async function submitContact(data: {
     }
 
     const { error } = await supabase.from('contacts').insert([payload])
-
     if (error) return { success: false, error }
+
+    await notifyAdmin('contact', data)
     return { success: true }
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : String(err) }
@@ -50,15 +61,14 @@ export async function submitQuote(data: {
     }
 
     const { error } = await supabase.from('quote_requests').insert([payload])
-
     if (error) return { success: false, error }
+
+    await notifyAdmin('quote', data)
     return { success: true }
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : String(err) }
   }
 }
-
-// Admin API Functions
 
 export interface Contact {
   id: string
@@ -94,7 +104,7 @@ export interface DashboardStats {
 
 export async function getDashboardStats(): Promise<DashboardStats | null> {
   try {
-    const [contacts, quotes, bookings] = await Promise.all([
+    const [contacts, quotes, pending] = await Promise.all([
       supabase.from('contacts').select('id', { count: 'exact' }),
       supabase.from('quote_requests').select('id', { count: 'exact' }),
       supabase.from('quote_requests').select('id', { count: 'exact' }).eq('status', 'pending'),
@@ -103,8 +113,8 @@ export async function getDashboardStats(): Promise<DashboardStats | null> {
     return {
       total_contacts: contacts.count || 0,
       total_quotes: quotes.count || 0,
-      pending_quotes: bookings.count || 0,
-      total_bookings: 0, // Update based on your bookings table
+      pending_quotes: pending.count || 0,
+      total_bookings: 0,
     }
   } catch (error) {
     console.error('Error fetching dashboard stats:', error)
@@ -151,12 +161,9 @@ export async function getAllContacts(status?: string) {
       .select('*')
       .order('created_at', { ascending: false })
 
-    if (status) {
-      query = query.eq('status', status)
-    }
+    if (status) query = query.eq('status', status)
 
     const { data, error } = await query
-
     if (error) return null
     return data as Contact[]
   } catch (error) {
@@ -172,12 +179,9 @@ export async function getAllQuotes(status?: string) {
       .select('*')
       .order('created_at', { ascending: false })
 
-    if (status) {
-      query = query.eq('status', status)
-    }
+    if (status) query = query.eq('status', status)
 
     const { data, error } = await query
-
     if (error) return null
     return data as Quote[]
   } catch (error) {
