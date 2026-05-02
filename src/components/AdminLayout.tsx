@@ -9,12 +9,27 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export const AdminLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+      if (window.innerWidth >= 768) {
+        setSidebarOpen(true);
+      } else {
+        setSidebarOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -29,11 +44,19 @@ export const AdminLayout = () => {
 
   return (
     <div className="flex h-screen bg-slate-50">
+      {/* Mobile Overlay */}
+      {isMobile && sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 z-30 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <div
-        className={`${
-          sidebarOpen ? "w-64" : "w-20"
-        } bg-[#1B3A6B] text-white transition-all duration-300 flex flex-col`}
+        className={`fixed md:relative w-64 bg-[#1B3A6B] text-white transition-all duration-300 flex flex-col z-40 h-full ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        } md:translate-x-0`}
       >
         {/* Logo Area */}
         <div className="p-6 border-b border-[#00B4D8]">
@@ -75,31 +98,46 @@ export const AdminLayout = () => {
 
         {/* Footer */}
         <div className="p-4 border-t border-[#00B4D8] space-y-2">
-          <Button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            variant="ghost"
-            size="sm"
-            className="w-full justify-center text-slate-300 hover:text-white hover:bg-[#2a4a7c]"
-            title={sidebarOpen ? "Collapse" : "Expand"}
-          >
-            {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
-          </Button>
+          {isMobile && (
+            <Button
+              onClick={() => setSidebarOpen(false)}
+              variant="ghost"
+              size="sm"
+              className="w-full justify-center text-slate-300 hover:text-white hover:bg-[#2a4a7c]"
+              title="Close"
+            >
+              <X size={18} />
+            </Button>
+          )}
           <Button
             onClick={handleLogout}
             variant="ghost"
             size="sm"
             className="w-full flex items-center gap-2 justify-center text-slate-300 hover:text-white hover:bg-red-600 hover:bg-opacity-20"
-            title={!sidebarOpen ? "Logout" : ""}
           >
             <LogOut size={18} />
-            {sidebarOpen && <span>Logout</span>}
+            <span>Logout</span>
           </Button>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 overflow-auto">
-        <div className="p-8">
+      <div className="flex-1 overflow-auto w-full">
+        {/* Mobile Header with Hamburger */}
+        {isMobile && (
+          <div className="bg-white border-b border-slate-200 p-4 flex items-center justify-between md:hidden sticky top-0 z-20">
+            <h1 className="text-lg font-bold text-slate-900">Home Nepal Admin</h1>
+            <Button
+              onClick={() => setSidebarOpen(true)}
+              variant="ghost"
+              size="sm"
+              className="text-slate-900"
+            >
+              <Menu size={24} />
+            </Button>
+          </div>
+        )}
+        <div className="p-4 md:p-8">
           <Outlet />
         </div>
       </div>

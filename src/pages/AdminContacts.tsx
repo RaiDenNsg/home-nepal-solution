@@ -155,81 +155,150 @@ export const AdminContacts = () => {
               No contacts found
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-b border-slate-200 bg-slate-50">
-                    <TableHead className="text-slate-700">Name</TableHead>
-                    <TableHead className="text-slate-700">Email</TableHead>
-                    <TableHead className="text-slate-700">Phone</TableHead>
-                    <TableHead className="text-slate-700">Service</TableHead>
-                    <TableHead className="text-slate-700">Message</TableHead>
-                    <TableHead className="text-slate-700">Status</TableHead>
-                    <TableHead className="text-slate-700">Date</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredContacts.map((contact) => (
-                    <TableRow key={contact.id} className="border-b border-slate-100 hover:bg-slate-50">
-                      <TableCell className="font-medium text-slate-900">
-                        {contact.name}
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        <a
-                          href={`mailto:${contact.email}`}
-                          className="text-[#00B4D8] hover:underline"
-                        >
-                          {contact.email || "—"}
-                        </a>
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        {contact.phone ? (
+            <>
+              {/* Table View - Desktop/Tablet */}
+              <div className="hidden sm:block overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-b border-slate-200 bg-slate-50">
+                      <TableHead className="text-slate-700">Name</TableHead>
+                      <TableHead className="text-slate-700">Email</TableHead>
+                      <TableHead className="text-slate-700">Phone</TableHead>
+                      <TableHead className="text-slate-700">Service</TableHead>
+                      <TableHead className="text-slate-700">Message</TableHead>
+                      <TableHead className="text-slate-700">Status</TableHead>
+                      <TableHead className="text-slate-700">Date</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredContacts.map((contact) => (
+                      <TableRow key={contact.id} className="border-b border-slate-100 hover:bg-slate-50">
+                        <TableCell className="font-medium text-slate-900">
+                          {contact.name}
+                        </TableCell>
+                        <TableCell className="text-slate-600">
                           <a
-                            href={`tel:${contact.phone}`}
+                            href={`mailto:${contact.email}`}
                             className="text-[#00B4D8] hover:underline"
                           >
+                            {contact.email || "—"}
+                          </a>
+                        </TableCell>
+                        <TableCell className="text-slate-600">
+                          {contact.phone ? (
+                            <a
+                              href={`tel:${contact.phone}`}
+                              className="text-[#00B4D8] hover:underline"
+                            >
+                              {contact.phone}
+                            </a>
+                          ) : (
+                            "—"
+                          )}
+                        </TableCell>
+                        <TableCell className="text-slate-600">
+                          {contact.service_category || "—"}
+                        </TableCell>
+                        <TableCell className="text-slate-600 max-w-xs truncate">
+                          {contact.message || "—"}
+                        </TableCell>
+                        <TableCell>
+                          <Select
+                            value={contact.status || "new"}
+                            onValueChange={(value) =>
+                              handleStatusChange(contact.id, value)
+                            }
+                            disabled={updatingId === contact.id}
+                          >
+                            <SelectTrigger className="w-32 border-slate-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="new">New</SelectItem>
+                              <SelectItem value="read">Read</SelectItem>
+                              <SelectItem value="replied">Replied</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </TableCell>
+                        <TableCell className="text-slate-600 text-sm">
+                          {contact.created_at
+                            ? formatDistanceToNow(new Date(contact.created_at), {
+                                addSuffix: true,
+                              })
+                            : "—"}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+
+              {/* Card View - Mobile */}
+              <div className="sm:hidden space-y-4">
+                {filteredContacts.map((contact) => (
+                  <div key={contact.id} className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Name</p>
+                        <p className="font-medium text-slate-900">{contact.name}</p>
+                      </div>
+                      <Select
+                        value={contact.status || "new"}
+                        onValueChange={(value) =>
+                          handleStatusChange(contact.id, value)
+                        }
+                        disabled={updatingId === contact.id}
+                      >
+                        <SelectTrigger className="w-28 border-slate-300 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="new">New</SelectItem>
+                          <SelectItem value="read">Read</SelectItem>
+                          <SelectItem value="replied">Replied</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="border-t border-slate-100 pt-3 space-y-2 text-sm">
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Email</p>
+                        <a href={`mailto:${contact.email}`} className="text-[#00B4D8] hover:underline">
+                          {contact.email || "—"}
+                        </a>
+                      </div>
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Phone</p>
+                        {contact.phone ? (
+                          <a href={`tel:${contact.phone}`} className="text-[#00B4D8] hover:underline">
                             {contact.phone}
                           </a>
                         ) : (
-                          "—"
+                          <span className="text-slate-600">—</span>
                         )}
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        {contact.service_category || "—"}
-                      </TableCell>
-                      <TableCell className="text-slate-600 max-w-xs truncate">
-                        {contact.message || "—"}
-                      </TableCell>
-                      <TableCell>
-                        <Select
-                          value={contact.status || "new"}
-                          onValueChange={(value) =>
-                            handleStatusChange(contact.id, value)
-                          }
-                          disabled={updatingId === contact.id}
-                        >
-                          <SelectTrigger className="w-32 border-slate-300">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="new">New</SelectItem>
-                            <SelectItem value="read">Read</SelectItem>
-                            <SelectItem value="replied">Replied</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </TableCell>
-                      <TableCell className="text-slate-600 text-sm">
-                        {contact.created_at
-                          ? formatDistanceToNow(new Date(contact.created_at), {
-                              addSuffix: true,
-                            })
-                          : "—"}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                      </div>
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Service</p>
+                        <p className="text-slate-600">{contact.service_category || "—"}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Message</p>
+                        <p className="text-slate-600 line-clamp-2">{contact.message || "—"}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Date</p>
+                        <p className="text-slate-600">
+                          {contact.created_at
+                            ? formatDistanceToNow(new Date(contact.created_at), {
+                                addSuffix: true,
+                              })
+                            : "—"}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

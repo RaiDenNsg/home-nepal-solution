@@ -177,77 +177,167 @@ export const AdminQuotes = () => {
               No quotes found
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-b border-slate-200 bg-slate-50">
-                    <TableHead className="text-slate-700">Name</TableHead>
-                    <TableHead className="text-slate-700">Email</TableHead>
-                    <TableHead className="text-slate-700">Phone</TableHead>
-                    <TableHead className="text-slate-700">Location</TableHead>
-                    <TableHead className="text-slate-700">Services</TableHead>
-                    <TableHead className="text-slate-700">Budget</TableHead>
-                    <TableHead className="text-slate-700">Timeline</TableHead>
-                    <TableHead className="text-slate-700">Status</TableHead>
-                    <TableHead className="text-slate-700">Date</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredQuotes.map((quote) => (
-                    <TableRow
-                      key={quote.id}
-                      className="border-b border-slate-100 hover:bg-slate-50"
-                    >
-                      <TableCell className="font-medium text-slate-900">
-                        {quote.name}
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        <a
-                          href={`mailto:${quote.email}`}
-                          className="text-[#00B4D8] hover:underline"
-                        >
-                          {quote.email || "—"}
-                        </a>
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        {quote.phone ? (
+            <>
+              {/* Table View - Desktop/Tablet */}
+              <div className="hidden sm:block overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-b border-slate-200 bg-slate-50">
+                      <TableHead className="text-slate-700">Name</TableHead>
+                      <TableHead className="text-slate-700">Email</TableHead>
+                      <TableHead className="text-slate-700">Phone</TableHead>
+                      <TableHead className="text-slate-700">Location</TableHead>
+                      <TableHead className="text-slate-700">Services</TableHead>
+                      <TableHead className="text-slate-700">Budget</TableHead>
+                      <TableHead className="text-slate-700">Timeline</TableHead>
+                      <TableHead className="text-slate-700">Status</TableHead>
+                      <TableHead className="text-slate-700">Date</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredQuotes.map((quote) => (
+                      <TableRow
+                        key={quote.id}
+                        className="border-b border-slate-100 hover:bg-slate-50"
+                      >
+                        <TableCell className="font-medium text-slate-900">
+                          {quote.name}
+                        </TableCell>
+                        <TableCell className="text-slate-600">
                           <a
-                            href={`tel:${quote.phone}`}
+                            href={`mailto:${quote.email}`}
                             className="text-[#00B4D8] hover:underline"
                           >
-                            {quote.phone}
+                            {quote.email || "—"}
                           </a>
-                        ) : (
-                          "—"
-                        )}
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        {quote.location || "—"}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1">
-                          {quote.services && Array.isArray(quote.services) ? (
-                            quote.services.map((service: string, idx: number) => (
-                              <Badge
-                                key={idx}
-                                variant="secondary"
-                                className="text-xs"
-                              >
-                                {service}
-                              </Badge>
-                            ))
-                          ) : (
-                            <span className="text-slate-600">—</span>
-                          )}
+                        </TableCell>
+                        </Table>
+                      </div>
+
+                        {/* Card View - Mobile */}
+                        <div className="sm:hidden space-y-4">
+                          {filteredQuotes.map((quote) => (
+                            <div key={quote.id} className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+                              <div className="flex justify-between items-start gap-2">
+                                <div>
+                                  <p className="text-xs text-slate-500 uppercase font-semibold">Name</p>
+                                  <p className="font-medium text-slate-900">{quote.name}</p>
+                                </div>
+                                <Select
+                                  value={quote.status || "pending"}
+                                  onValueChange={(value) =>
+                                    handleStatusChange(quote.id, value)
+                                  }
+                                  disabled={updatingId === quote.id}
+                                >
+                                  <SelectTrigger className="w-28 border-slate-300 text-xs">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="pending">Pending</SelectItem>
+                                    <SelectItem value="reviewed">Reviewed</SelectItem>
+                                    <SelectItem value="quoted">Quoted</SelectItem>
+                                    <SelectItem value="closed">Closed</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div className="border-t border-slate-100 pt-3 space-y-2 text-sm">
+                                <div>
+                                  <p className="text-xs text-slate-500 uppercase font-semibold">Email</p>
+                                  <a href={`mailto:${quote.email}`} className="text-[#00B4D8] hover:underline">
+                                    {quote.email || "—"}
+                                  </a>
+                                </div>
+                                <div>
+                                  <p className="text-xs text-slate-500 uppercase font-semibold">Phone</p>
+                                  {quote.phone ? (
+                                    <a href={`tel:${quote.phone}`} className="text-[#00B4D8] hover:underline">
+                                      {quote.phone}
+                                    </a>
+                                  ) : (
+                                    <span className="text-slate-600">—</span>
+                                  )}
+                                </div>
+                                <div>
+                                  <p className="text-xs text-slate-500 uppercase font-semibold">Location</p>
+                                  <p className="text-slate-600">{quote.location || "—"}</p>
+                                </div>
+                                <div>
+                                  <p className="text-xs text-slate-500 uppercase font-semibold">Services</p>
+                                  <div className="flex flex-wrap gap-1 mt-1">
+                                    {quote.services && Array.isArray(quote.services) ? (
+                                      quote.services.map((service: string, idx: number) => (
+                                        <Badge key={idx} variant="secondary" className="text-xs">
+                                          {service}
+                                        </Badge>
+                                      ))
+                                    ) : (
+                                      <span className="text-slate-600">—</span>
+                                    )}
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <div>
+                                    <p className="text-xs text-slate-500 uppercase font-semibold">Budget</p>
+                                    <p className="text-slate-600">{quote.budget_range || "—"}</p>
+                                  </div>
+                                  <div>
+                                    <p className="text-xs text-slate-500 uppercase font-semibold">Timeline</p>
+                                    <p className="text-slate-600">{quote.timeline || "—"}</p>
+                                  </div>
+                                </div>
+                                <div>
+                                  <p className="text-xs text-slate-500 uppercase font-semibold">Date</p>
+                                  <p className="text-slate-600">
+                                    {quote.created_at
+                                      ? formatDistanceToNow(new Date(quote.created_at), {
+                                          addSuffix: true,
+                                        })
+                                      : "—"}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        {quote.budget_range || "—"}
-                      </TableCell>
-                      <TableCell className="text-slate-600">
-                        {quote.timeline || "—"}
-                      </TableCell>
-                      <TableCell>
+                      </>
+                    )}
+                              href={`tel:${quote.phone}`}
+                              className="text-[#00B4D8] hover:underline"
+                            >
+                              {quote.phone}
+                            </a>
+                          ) : (
+                            "—"
+                          )}
+                        </TableCell>
+                        <TableCell className="text-slate-600">
+                          {quote.location || "—"}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex flex-wrap gap-1">
+                            {quote.services && Array.isArray(quote.services) ? (
+                              quote.services.map((service: string, idx: number) => (
+                                <Badge
+                                  key={idx}
+                                  variant="secondary"
+                                  className="text-xs"
+                                >
+                                  {service}
+                                </Badge>
+                              ))
+                            ) : (
+                              <span className="text-slate-600">—</span>
+                            )}
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-slate-600">
+                          {quote.budget_range || "—"}
+                        </TableCell>
+                        <TableCell className="text-slate-600">
+                          {quote.timeline || "—"}
+                        </TableCell>
+                        <TableCell>
                         <Select
                           value={quote.status || "pending"}
                           onValueChange={(value) =>

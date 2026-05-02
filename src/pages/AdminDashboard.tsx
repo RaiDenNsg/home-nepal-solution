@@ -126,7 +126,7 @@ export const AdminDashboard = () => {
       </div>
 
       {/* Tables Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8">
         {/* Recent Contacts */}
         <Card className="border-slate-200">
           <CardHeader className="border-b border-slate-200 pb-4">
