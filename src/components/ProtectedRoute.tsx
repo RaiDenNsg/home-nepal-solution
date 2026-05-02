@@ -18,7 +18,6 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
         } = await supabase.auth.getSession();
         setIsAuthenticated(!!session);
       } catch (error) {
-        console.error("Auth check error:", error);
         setIsAuthenticated(false);
       } finally {
         setIsLoading(false);
