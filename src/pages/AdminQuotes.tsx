@@ -211,7 +211,7 @@ export const AdminQuotes = () => {
                             {quote.email || "—"}
                           </a>
                         </TableCell>
-                        </Table>
+                        </TableRow>
                       </div>
 
                         {/* Card View - Mobile */}
