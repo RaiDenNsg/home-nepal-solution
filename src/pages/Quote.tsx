@@ -137,17 +137,17 @@ const Quote = () => {
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <Label htmlFor="q-name">Full Name</Label>
-                          <Input id="q-name" {...register("name")} />
+                          <Input id="q-name" autoComplete="name" {...register("name")} />
                           {errors.name && <p className="text-xs text-destructive mt-1">{errors.name.message}</p>}
                         </div>
                         <div>
                           <Label htmlFor="q-phone">Phone</Label>
-                          <Input id="q-phone" type="tel" {...register("phone")} />
+                          <Input id="q-phone" type="tel" autoComplete="tel" {...register("phone")} />
                           {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone.message}</p>}
                         </div>
                         <div>
                           <Label htmlFor="q-email">Email</Label>
-                          <Input id="q-email" type="email" {...register("email")} />
+                          <Input id="q-email" type="email" autoComplete="email" {...register("email")} />
                           {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
                         </div>
                         <div>
@@ -209,7 +209,7 @@ const Quote = () => {
                       </div>
                       <div>
                         <Label htmlFor="q-desc">Project Description</Label>
-                        <Textarea id="q-desc" rows={5} placeholder="Describe your project, requirements, etc." {...register("description")} />
+                        <Textarea id="q-desc" rows={5} placeholder="Describe your project, requirements, etc." autoComplete="off" {...register("description")} />
                         {errors.description && <p className="text-xs text-destructive mt-1">{errors.description.message}</p>}
                       </div>
                       <div>

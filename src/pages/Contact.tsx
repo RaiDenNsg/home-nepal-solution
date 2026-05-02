@@ -105,19 +105,19 @@ const Contact = () => {
 
             <div>
               <Label htmlFor="name">Full Name</Label>
-              <Input id="name" placeholder="Your name" {...register("name")} aria-invalid={!!errors.name} />
+              <Input id="name" placeholder="Your name" autoComplete="name" {...register("name")} aria-invalid={!!errors.name} />
               {errors.name && <p className="text-xs text-destructive mt-1">{errors.name.message}</p>}
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" type="tel" placeholder="+977-..." {...register("phone")} aria-invalid={!!errors.phone} />
+                <Input id="phone" type="tel" placeholder="+977-..." autoComplete="tel" {...register("phone")} aria-invalid={!!errors.phone} />
                 {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone.message}</p>}
               </div>
               <div>
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="you@example.com" {...register("email")} aria-invalid={!!errors.email} />
+                <Input id="email" type="email" placeholder="you@example.com" autoComplete="email" {...register("email")} aria-invalid={!!errors.email} />
                 {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
               </div>
             </div>
@@ -138,7 +138,7 @@ const Contact = () => {
 
             <div>
               <Label htmlFor="message">Message</Label>
-              <Textarea id="message" rows={5} placeholder="Tell us about your project..." {...register("message")} aria-invalid={!!errors.message} />
+              <Textarea id="message" rows={5} placeholder="Tell us about your project..." autoComplete="off" {...register("message")} aria-invalid={!!errors.message} />
               {errors.message && <p className="text-xs text-destructive mt-1">{errors.message.message}</p>}
             </div>
 
