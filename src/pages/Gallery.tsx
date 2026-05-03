@@ -34,9 +34,9 @@ const Gallery = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 justify-items-center gap-8 lg:grid-cols-2">
             {reels.map((reel) => (
-              <div key={reel} className="overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+              <div key={reel} className="w-full max-w-[540px]">
                 <div
                   className="instagram-embed-wrapper"
                   dangerouslySetInnerHTML={{
