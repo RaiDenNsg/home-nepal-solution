@@ -1,96 +1,68 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, Eye } from "lucide-react";
+import { useEffect } from "react";
 import { SEO } from "@/components/SEO";
-import { PageHero } from "@/components/PageHero";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
 
-const filters = [
-  { id: "all", label: "All" },
-  { id: "structural", label: "Structural" },
-  { id: "interior", label: "Interior" },
-  { id: "roofing", label: "Roofing" },
-];
-
-const projects = [
-  { title: "Modern Family Home", location: "Baluwatar, KTM", category: "structural" },
-  { title: "Luxury Modular Kitchen", location: "Patan, Lalitpur", category: "interior" },
-  { title: "UPVC Roof Installation", location: "Bhaktapur", category: "roofing" },
-  { title: "RCC Multi-storey Build", location: "Sano Thimi", category: "structural" },
-  { title: "3D Living Room Design", location: "Jawalakhel", category: "interior" },
-  { title: "Polycarbonate Carport", location: "Suryabinayak", category: "roofing" },
-  { title: "Toughened Glass Façade", location: "Durbarmarg", category: "structural" },
-  { title: "Epoxy Floor Finishing", location: "Thapathali", category: "interior" },
-  { title: "Waterproofing Project", location: "Kapan, KTM", category: "roofing" },
-  { title: "Rooftop Stair Enclosure", location: "Maharajgunj, KTM", category: "structural" },
-  { title: "Luxury Bedroom Makeover", location: "Bhaisepati", category: "interior" },
-  { title: "Terrace Waterproofing", location: "Lalitpur", category: "roofing" },
+const reels = [
+  "https://www.instagram.com/reel/DXhX76vFMKI/",
+  "https://www.instagram.com/reel/DWJih2Ogb_6/",
+  "https://www.instagram.com/reel/DWdaF91j20X/",
+  "https://www.instagram.com/reel/DUclV2QgK7A/",
+  "https://www.instagram.com/reel/DSKqALzEpq4/",
 ];
 
 const Gallery = () => {
-  const [active, setActive] = useState("all");
-  const visible = active === "all" ? projects : projects.filter((p) => p.category === active);
+  useEffect(() => {
+    const script = document.createElement('script')
+    script.src = '//www.instagram.com/embed.js'
+    script.async = true
+    document.body.appendChild(script)
+    return () => { document.body.removeChild(script) }
+  }, [])
 
   return (
     <>
       <SEO
-        title="Projects & Gallery | Home Nepal Solution"
-        description="Browse our completed construction, interior, and roofing projects across Kathmandu and Bhaktapur."
+        title="Our Work | Home Nepal Solution"
+        description="Real projects by our team in Kathmandu and Bhaktapur."
       />
-      <PageHero title="Our Projects" subtitle="Real homes. Real craftsmanship. Real results." breadcrumb="Projects" />
+      <section className="bg-background py-16 sm:py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#102B57] via-[#17386E] to-[#0D1F3D] px-6 py-12 text-center text-white shadow-[0_20px_60px_rgba(13,31,61,0.22)] sm:px-10 sm:py-16">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Gallery</p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Our Work</h1>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
+              Real projects by our team in Kathmandu &amp; Bhaktapur
+            </p>
+          </div>
 
-      <section className="py-16 bg-background">
-        <div className="container mx-auto">
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {filters.map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setActive(f.id)}
-                className={`px-5 py-2 rounded-full text-sm font-semibold transition-smooth ${
-                  active === f.id ? "bg-primary text-primary-foreground shadow-elegant" : "bg-card border border-border text-foreground hover:border-secondary hover:text-secondary"
-                }`}
-              >
-                {f.label}
-              </button>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {reels.map((reel) => (
+              <div key={reel} className="overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+                <div
+                  className="instagram-embed-wrapper"
+                  dangerouslySetInnerHTML={{
+                    __html: `
+                      <blockquote class="instagram-media" data-instgrm-permalink="${reel}" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px);">
+                        <div style="padding:16px;">
+                          <a href="${reel}" target="_blank" rel="noopener noreferrer" style="color:#3897f0;font-family:Arial,sans-serif;font-size:14px;font-style:normal;font-weight:550;line-height:18px;text-decoration:none;">View this post on Instagram</a>
+                        </div>
+                      </blockquote>
+                    `,
+                  }}
+                />
+              </div>
             ))}
           </div>
 
-          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence>
-              {visible.map((p, i) => (
-                <motion.article
-                  key={p.title}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, delay: i * 0.03 }}
-                  className="group relative rounded-2xl overflow-hidden border border-border shadow-card hover:shadow-elegant transition-smooth"
-                >
-                  <img
-                    src="https://placehold.co/400x300/E8F4FD/1B3A6B"
-                    alt={`${p.title} - ${p.category} project in ${p.location}`}
-                    className="aspect-[4/3] object-cover"
-                  />
-                  <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-semibold px-3 py-1 rounded-full capitalize">
-                    {p.category}
-                  </div>
-                  <div className="p-5 bg-card">
-                    <h3 className="font-bold text-primary">{p.title}</h3>
-                    <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
-                      <MapPin className="w-3.5 h-3.5" /> {p.location}
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 bg-primary/85 opacity-0 group-hover:opacity-100 transition-smooth flex items-center justify-center">
-                    <Button asChild variant="gold" size="sm">
-                      <Link to="/contact"><Eye className="w-4 h-4" /> View Project</Link>
-                    </Button>
-                  </div>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <div className="mt-10 flex justify-center">
+            <a
+              href="https://www.instagram.com/homenepalsolution/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full bg-[#102B57] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#0c2347]"
+            >
+              Follow Us on Instagram
+            </a>
+          </div>
         </div>
       </section>
     </>
