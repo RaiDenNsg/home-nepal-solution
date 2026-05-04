@@ -71,7 +71,7 @@ const Contact = () => {
             <div className="bg-card border border-border rounded-2xl p-6 shadow-card">
               <h2 className="text-2xl font-bold text-primary mb-5">Get in Touch</h2>
               <ul className="space-y-4 text-sm">
-                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><MapPin className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Address</div><div className="text-muted-foreground">Kathmandu & Bhaktapur, Nepal</div></div></li>
+                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><MapPin className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Address</div><div className="text-muted-foreground">Kathmandu, Nepal</div></div></li>
                 <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><Phone className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Phone</div><a href="tel:+9779800000000" className="text-muted-foreground hover:text-secondary">+977-9800000000</a></div></li>
                 <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><Mail className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Email</div><a href="mailto:info@homenepal.com" className="text-muted-foreground hover:text-secondary">info@homenepal.com</a></div></li>
                 <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-green-500/10 text-green-600 flex items-center justify-center shrink-0"><MessageCircle className="w-5 h-5" /></div><div><div className="font-semibold text-primary">WhatsApp</div><a href="https://wa.me/977000000000" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-secondary">Chat with us instantly</a></div></li>
@@ -82,7 +82,7 @@ const Contact = () => {
             <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-card">
               <iframe
                 title="Home Nepal Solution location map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=85.30%2C27.67%2C85.45%2C27.75&layer=mapnik"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=85.3718565,27.6726632,85.3768565,27.6776632&layer=mapnik&marker=27.6751632,85.3743565"
                 className="w-full h-72 border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
