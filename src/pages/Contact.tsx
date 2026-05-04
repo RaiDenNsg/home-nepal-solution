@@ -71,21 +71,24 @@ const Contact = () => {
             <div className="bg-card border border-border rounded-2xl p-6 shadow-card">
               <h2 className="text-2xl font-bold text-primary mb-5">Get in Touch</h2>
               <ul className="space-y-4 text-sm">
-                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><MapPin className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Address</div><div className="text-muted-foreground">Kathmandu, Nepal</div></div></li>
+                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><MapPin className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Address</div><div className="text-muted-foreground">Mill Road, Bhaktapur, Nepal</div></div></li>
                 <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><Phone className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Phone</div><a href="tel:+9779800000000" className="text-muted-foreground hover:text-secondary">+977-9800000000</a></div></li>
-                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><Mail className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Email</div><a href="mailto:info@homenepal.com" className="text-muted-foreground hover:text-secondary">info@homenepal.com</a></div></li>
-                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-green-500/10 text-green-600 flex items-center justify-center shrink-0"><MessageCircle className="w-5 h-5" /></div><div><div className="font-semibold text-primary">WhatsApp</div><a href="https://wa.me/977000000000" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-secondary">Chat with us instantly</a></div></li>
+                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0"><Mail className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Email</div><a href="mailto:hnsgroup.np@gmail.com" className="text-muted-foreground hover:text-secondary">hnsgroup.np@gmail.com</a></div></li>
+                <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-green-500/10 text-green-600 flex items-center justify-center shrink-0"><MessageCircle className="w-5 h-5" /></div><div><div className="font-semibold text-primary">WhatsApp</div><a href="https://wa.me/977XXXXXXXXX" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-secondary">Chat with us instantly</a></div></li>
                 <li className="flex gap-3"><div className="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0"><Clock className="w-5 h-5" /></div><div><div className="font-semibold text-primary">Working Hours</div><div className="text-muted-foreground">Sun – Fri: 9:00 AM – 6:00 PM</div></div></li>
               </ul>
             </div>
 
             <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-card">
               <iframe
-                title="Home Nepal Solution location map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=85.3718565,27.6726632,85.3768565,27.6776632&layer=mapnik&marker=27.6751632,85.3743565"
-                className="w-full h-72 border-0"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3570.1691994754196!2d85.37435649999999!3d27.6751632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1b4b995484dd%3A0x33587a13ad7fdb6a!2sHome%20Nepal%20Solution!5e1!3m2!1sen!2snp!4v1777915736296!5m2!1sen!2snp"
+                width="100%"
+                height="400"
+                style={{ border: 0 }}
+                allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                className="rounded-2xl w-full"
               />
             </div>
           </div>
