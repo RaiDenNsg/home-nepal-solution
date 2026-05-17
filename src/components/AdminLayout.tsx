@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   X,
+  Image,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -40,6 +41,7 @@ export const AdminLayout = () => {
     { label: "Dashboard", icon: LayoutDashboard, path: "/admin/dashboard" },
     { label: "Contacts", icon: MessageSquare, path: "/admin/contacts" },
     { label: "Quotes", icon: FileText, path: "/admin/quotes" },
+    { label: "Projects", icon: Image, path: "/admin/projects" },
   ];
 
   return (
@@ -103,10 +105,11 @@ export const AdminLayout = () => {
               onClick={() => setSidebarOpen(false)}
               variant="ghost"
               size="sm"
-              className="w-full justify-center text-slate-300 hover:text-white hover:bg-[#2a4a7c]"
+              className="w-full flex items-center gap-2 justify-center text-slate-300 hover:text-white"
               title="Close"
             >
               <X size={18} />
+              <span>Close</span>
             </Button>
           )}
           <Button

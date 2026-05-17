@@ -217,3 +217,94 @@ export async function updateQuoteStatus(id: string, status: string) {
     return { success: false, error }
   }
 }
+
+export interface Project {
+  id: string
+  title: string
+  category: string
+  image_url: string
+  storage_path: string
+  created_at: string
+}
+
+export async function uploadProjectImage(file: File): Promise<{ url: string; path: string }> {
+  const fileName = `${Date.now()}-${file.name}`
+  const filePath = `projects/${fileName}`
+
+  const { error: uploadError } = await supabase.storage
+    .from('project-images')
+    .upload(filePath, file)
+
+  if (uploadError) {
+    throw uploadError
+  }
+
+  const {
+    data: { publicUrl },
+  } = supabase.storage.from('project-images').getPublicUrl(filePath)
+
+  if (!publicUrl) {
+    throw new Error('Failed to get public URL for uploaded image')
+  }
+
+  return { url: publicUrl, path: filePath }
+}
+
+export async function addProject(data: {
+  title: string
+  category: string
+  file: File
+}): Promise<Result> {
+  try {
+    const { url, path } = await uploadProjectImage(data.file)
+
+    const { error } = await supabase.from('projects').insert([
+      {
+        title: data.title,
+        category: data.category,
+        image_url: url,
+        storage_path: path,
+      },
+    ])
+
+    if (error) return { success: false, error }
+    return { success: true }
+  } catch (error) {
+    return { success: false, error }
+  }
+}
+
+export async function getProjects(): Promise<Project[] | null> {
+  try {
+    const { data, error } = await supabase
+      .from('projects')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (error) return null
+    return data as Project[]
+  } catch (error) {
+    console.error('Error fetching projects:', error)
+    return null
+  }
+}
+
+export async function deleteProject(id: string, storagePath: string): Promise<Result> {
+  try {
+    const { error: storageError } = await supabase.storage
+      .from('project-images')
+      .remove([storagePath])
+
+    if (storageError) return { success: false, error: storageError }
+
+    const { error: dbError } = await supabase
+      .from('projects')
+      .delete()
+      .eq('id', id)
+
+    if (dbError) return { success: false, error: dbError }
+    return { success: true }
+  } catch (error) {
+    return { success: false, error }
+  }
+}
