@@ -69,18 +69,20 @@ export async function submitQuote(data: {
 
     if (error) return { success: false, error }
 
-    if (data.referenceImages?.length && quote?.id) {
+    const quoteId = quote?.id
+
+    if (data.referenceImages?.length && quoteId) {
       const paths: string[] = []
 
       for (const file of data.referenceImages) {
-        const { path } = await uploadQuoteReference(file, quote.id)
+        const { path } = await uploadQuoteReference(file, quoteId)
         paths.push(path)
       }
 
       const { error: updateError } = await supabase
         .from('quote_requests')
         .update({ reference_image_paths: paths })
-        .eq('id', quote.id)
+        .eq('id', quoteId)
 
       if (updateError) return { success: false, error: updateError }
     }
