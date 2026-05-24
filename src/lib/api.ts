@@ -47,6 +47,7 @@ export async function submitQuote(data: {
   budget_range?: string
   timeline?: string
   description?: string
+  referenceImages?: File[]
 }): Promise<Result> {
   try {
     const payload = {
@@ -60,8 +61,29 @@ export async function submitQuote(data: {
       description: data.description ?? null,
     }
 
-    const { error } = await supabase.from('quote_requests').insert([payload])
+    const { data: quote, error } = await supabase
+      .from('quote_requests')
+      .insert([payload])
+      .select('id')
+      .single()
+
     if (error) return { success: false, error }
+
+    if (data.referenceImages?.length && quote?.id) {
+      const paths: string[] = []
+
+      for (const file of data.referenceImages) {
+        const { path } = await uploadQuoteReference(file, quote.id)
+        paths.push(path)
+      }
+
+      const { error: updateError } = await supabase
+        .from('quote_requests')
+        .update({ reference_image_paths: paths })
+        .eq('id', quote.id)
+
+      if (updateError) return { success: false, error: updateError }
+    }
 
     await notifyAdmin('quote', data)
     return { success: true }
@@ -91,6 +113,7 @@ export interface Quote {
   budget_range?: string
   timeline?: string
   description?: string
+  reference_image_paths?: string[]
   status?: string
   created_at: string
 }
@@ -204,7 +227,7 @@ export async function updateContactStatus(id: string, status: string) {
   }
 }
 
-export async function updateQuoteStatus(id: string, status: string) {
+export async function updateQuoteStatus(id: string, status: string, storagePaths?: string[]) {
   try {
     const { error } = await supabase
       .from('quote_requests')
@@ -212,6 +235,39 @@ export async function updateQuoteStatus(id: string, status: string) {
       .eq('id', id)
 
     if (error) return { success: false, error }
+
+    if (status === 'closed' && storagePaths?.length) {
+      const deleteResult = await deleteQuoteReferences(storagePaths)
+
+      if (!deleteResult.success) return deleteResult
+    }
+
+    return { success: true }
+  } catch (error) {
+    return { success: false, error }
+  }
+}
+
+export async function uploadQuoteReference(file: File, quoteId: string): Promise<{ path: string }> {
+  const path = `${quoteId}/${Date.now()}-${file.name}`
+
+  const { error } = await supabase.storage.from('quote-references').upload(path, file)
+
+  if (error) {
+    throw error
+  }
+
+  return { path }
+}
+
+export async function deleteQuoteReferences(storagePaths: string[]): Promise<Result> {
+  try {
+    for (const storagePath of storagePaths) {
+      const { error } = await supabase.storage.from('quote-references').remove([storagePath])
+
+      if (error) return { success: false, error }
+    }
+
     return { success: true }
   } catch (error) {
     return { success: false, error }
