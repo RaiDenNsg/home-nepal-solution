@@ -251,7 +251,8 @@ export async function updateQuoteStatus(id: string, status: string, storagePaths
 }
 
 export async function uploadQuoteReference(file: File, quoteId: string): Promise<{ path: string }> {
-  const path = `${quoteId}/${Date.now()}-${file.name}`
+  const sanitized = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+  const path = `${quoteId}/${Date.now()}-${sanitized}`
 
   const { error } = await supabase.storage.from('quote-references').upload(path, file)
 
