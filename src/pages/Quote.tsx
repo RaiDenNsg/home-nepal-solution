@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Home as HomeIcon, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Home as HomeIcon, Upload, X } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,8 @@ const Quote = () => {
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [referenceImages, setReferenceImages] = useState<File[]>([]);
+  const [referenceImageError, setReferenceImageError] = useState<string | null>(null);
 
   const form = useForm<QuoteData>({
     resolver: zodResolver(fullSchema),
@@ -51,6 +53,25 @@ const Quote = () => {
   const { register, handleSubmit, trigger, watch, setValue, formState: { errors, isSubmitting } } = form;
 
   const selectedServices = watch("services") || [];
+
+  const handleReferenceImagesChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+
+    if (files.length > 3) {
+      setReferenceImageError("Maximum 3 images allowed");
+      event.target.value = "";
+      return;
+    }
+
+    setReferenceImageError(null);
+    setReferenceImages(files);
+    event.target.value = "";
+  };
+
+  const removeReferenceImage = (indexToRemove: number) => {
+    setReferenceImages((current) => current.filter((_, index) => index !== indexToRemove));
+    setReferenceImageError(null);
+  };
 
   const next = async () => {
     const fields: (keyof QuoteData)[] = step === 1
@@ -72,6 +93,7 @@ const Quote = () => {
       budget_range: data.budget,
       timeline: data.timeline,
       description: data.description,
+      referenceImages,
     });
 
     if (!result.success) {
@@ -214,11 +236,37 @@ const Quote = () => {
                       </div>
                       <div>
                         <Label htmlFor="q-files">Reference Images (optional)</Label>
-                        <label htmlFor="q-files" className="mt-1 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-xl p-8 cursor-pointer hover:border-secondary transition-smooth">
-                          <Upload className="w-7 h-7 text-secondary" />
-                          <span className="text-sm text-muted-foreground">Click to upload images</span>
-                          <input id="q-files" type="file" accept="image/*" multiple className="hidden" />
+                        <p className="mt-1 text-xs text-muted-foreground">Upload photos of your space or inspiration images (max 3 files, 5MB each)</p>
+                        <label htmlFor="q-files" className="mt-3 flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border bg-secondary/5 px-6 py-8 text-center cursor-pointer transition-smooth hover:border-secondary/70 hover:bg-secondary/10">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary/10 text-secondary">
+                            <Upload className="h-6 w-6" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-primary">Click to upload images</p>
+                            <p className="text-xs text-muted-foreground">JPEG, PNG, or WebP only</p>
+                          </div>
+                          <input
+                            id="q-files"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                            className="hidden"
+                            onChange={handleReferenceImagesChange}
+                          />
                         </label>
+                        {referenceImageError && <p className="mt-2 text-xs text-destructive">{referenceImageError}</p>}
+                        {referenceImages.length > 0 && (
+                          <div className="mt-3 space-y-2">
+                            {referenceImages.map((file, index) => (
+                              <div key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2">
+                                <span className="text-sm text-primary truncate">{file.name}</span>
+                                <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={() => removeReferenceImage(index)}>
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </motion.div>
                   )}
@@ -235,7 +283,7 @@ const Quote = () => {
                     </Button>
                   ) : (
                     <Button type="submit" variant="gold" disabled={isSubmitting}>
-                      {isSubmitting ? "Sending..." : <>Submit Request <Check className="w-4 h-4" /></>}
+                      {isSubmitting ? (referenceImages.length > 0 ? "Uploading..." : "Sending...") : <>Submit Request <Check className="w-4 h-4" /></>}
                     </Button>
                   )}
                 </div>
