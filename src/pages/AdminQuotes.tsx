@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAllQuotes, updateQuoteStatus, Quote } from "@/lib/api";
+import { supabase } from "@/lib/supabase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -38,9 +39,28 @@ const getStatusColor = (status?: string) => {
   }
 };
 
+const getSignedUrls = async (paths: string[]) => {
+  const signedUrls = await Promise.all(
+    paths.map(async (path) => {
+      const { data, error } = await supabase.storage
+        .from("quote-references")
+        .createSignedUrl(path, 3600);
+
+      if (error || !data?.signedUrl) {
+        return null;
+      }
+
+      return data.signedUrl;
+    })
+  );
+
+  return signedUrls.filter((url): url is string => Boolean(url));
+};
+
 export const AdminQuotes = () => {
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [filteredQuotes, setFilteredQuotes] = useState<Quote[]>([]);
+  const [referenceImageUrls, setReferenceImageUrls] = useState<Record<string, string[]>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -54,6 +74,30 @@ export const AdminQuotes = () => {
   useEffect(() => {
     filterQuotes();
   }, [quotes, statusFilter, searchTerm]);
+
+  useEffect(() => {
+    const loadReferenceImageUrls = async () => {
+      const quotesWithImages = quotes.filter(
+        (quote) => quote.reference_image_paths && quote.reference_image_paths.length > 0
+      );
+
+      if (quotesWithImages.length === 0) {
+        setReferenceImageUrls({});
+        return;
+      }
+
+      const entries = await Promise.all(
+        quotesWithImages.map(async (quote) => {
+          const urls = await getSignedUrls(quote.reference_image_paths || []);
+          return [quote.id, urls] as const;
+        })
+      );
+
+      setReferenceImageUrls(Object.fromEntries(entries));
+    };
+
+    loadReferenceImageUrls();
+  }, [quotes]);
 
   const loadQuotes = async () => {
     setIsLoading(true);
@@ -95,6 +139,39 @@ export const AdminQuotes = () => {
       });
     }
     setUpdatingId(null);
+  };
+
+  const renderReferenceImages = (quote: Quote) => {
+    const paths = quote.reference_image_paths;
+
+    if (!paths || paths.length === 0) {
+      return null;
+    }
+
+    const urls = referenceImageUrls[quote.id] || [];
+
+    if (urls.length === 0) {
+      return null;
+    }
+
+    return (
+      <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Reference Images</p>
+        <div className="flex flex-wrap gap-2">
+          {urls.map((url, index) => (
+            <a
+              key={`${quote.id}-${index}`}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block h-20 w-20 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 transition hover:border-[#00B4D8]"
+            >
+              <img src={url} alt={`Reference image ${index + 1}`} className="h-full w-full object-cover" />
+            </a>
+          ))}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -178,6 +255,7 @@ export const AdminQuotes = () => {
                       <TableHead className="text-slate-700">Services</TableHead>
                       <TableHead className="text-slate-700">Budget</TableHead>
                       <TableHead className="text-slate-700">Timeline</TableHead>
+                      <TableHead className="text-slate-700">Reference Images</TableHead>
                       <TableHead className="text-slate-700">Status</TableHead>
                       <TableHead className="text-slate-700">Date</TableHead>
                     </TableRow>
@@ -233,6 +311,9 @@ export const AdminQuotes = () => {
                         </TableCell>
                         <TableCell className="text-slate-600">
                           {quote.timeline || "—"}
+                        </TableCell>
+                        <TableCell>
+                          {renderReferenceImages(quote) || <span className="text-slate-600">—</span>}
                         </TableCell>
                         <TableCell>
                           <Select
@@ -332,6 +413,7 @@ export const AdminQuotes = () => {
                           <p className="text-slate-600">{quote.timeline || "—"}</p>
                         </div>
                       </div>
+                      {renderReferenceImages(quote)}
                       <div>
                         <p className="text-xs text-slate-500 uppercase font-semibold">Date</p>
                         <p className="text-slate-600">
