@@ -17,10 +17,10 @@ const fadeUp = {
 };
 
 const summaryServices = [
-  { icon: Hammer, name: "Structural Builds", price: "From NPR 2,500/sq.ft" },
-  { icon: PaintBucket, name: "Interior Design", price: "From NPR 800/sq.ft" },
-  { icon: CloudRain, name: "Roofing Solutions", price: "From NPR 450/sq.ft" },
-  { icon: Zap, name: "Electrical & Plumbing", price: "Custom quote" },
+  { icon: Hammer, name: "Structural Builds" },
+  { icon: PaintBucket, name: "Interior Design" },
+  { icon: CloudRain, name: "Roofing Solutions" },
+  { icon: Zap, name: "Electrical & Plumbing" },
 ];
 
 const whyUs = [
@@ -106,14 +106,13 @@ const Home = () => {
             <div className="absolute -bottom-6 -left-2 md:left-auto md:-right-6 bg-card border border-border rounded-2xl shadow-elegant p-5 w-[88%] md:w-80">
               <div className="text-xs font-semibold text-secondary uppercase tracking-wider mb-3">Popular Services</div>
               <ul className="space-y-3">
-                {summaryServices.map(({ icon: Icon, name, price }) => (
+                {summaryServices.map(({ icon: Icon, name }) => (
                   <li key={name} className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-primary truncate">{name}</div>
-                      <div className="text-xs text-muted-foreground">{price}</div>
                     </div>
                   </li>
                 ))}
