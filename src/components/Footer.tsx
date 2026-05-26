@@ -17,7 +17,7 @@ export const Footer = () => {
             {[
               { Icon: Facebook, href: "https://facebook.com", label: "Facebook" },
               { Icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-              { Icon: MessageCircle, href: "https://wa.me/977XXXXXXXXX", label: "WhatsApp" },
+              { Icon: MessageCircle, href: "https://wa.me/9779821236868", label: "WhatsApp" },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}
@@ -58,11 +58,11 @@ export const Footer = () => {
           <h3 className="font-heading font-semibold text-base mb-4">Contact</h3>
           <ul className="space-y-3 text-sm text-primary-foreground/80">
             <li className="flex gap-2"><MapPin className="w-4 h-4 mt-0.5 text-accent shrink-0" /> Mill Road, Bhaktapur, Nepal</li>
-            <li className="flex gap-2"><Phone className="w-4 h-4 mt-0.5 text-accent shrink-0" /> +977-9800000000</li>
+            <li className="flex gap-2"><Phone className="w-4 h-4 mt-0.5 text-accent shrink-0" /> <a href="tel:+9779821236868" className="hover:text-accent">9821236868 / 9761681815</a></li>
             <li className="flex gap-2"><Mail className="w-4 h-4 mt-0.5 text-accent shrink-0" /> hnsgroup.np@gmail.com</li>
           </ul>
           <a
-            href="https://wa.me/977XXXXXXXXX"
+            href="https://wa.me/9779821236868"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium px-4 py-2 rounded-lg transition-smooth"

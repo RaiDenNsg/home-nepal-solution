@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight, MapPin, Star, Clock, Award, Shield, Phone, Recycle,
-  CheckCircle2, Hammer, PaintBucket, CloudRain, Zap,
+  CheckCircle2, Hammer, PaintBucket, CloudRain, Zap, Facebook,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
@@ -40,9 +40,9 @@ const steps = [
 ];
 
 const testimonials = [
-  { name: "Sabin Shrestha", location: "Baluwatar, Kathmandu", quote: "They renovated our entire home in just 7 weeks. The quality and finishing exceeded expectations. Highly recommend!", rating: 5 },
-  { name: "Anita Maharjan", location: "Suryabinayak, Bhaktapur", quote: "Best decision was hiring Home Nepal Solution for our modular kitchen. Beautiful design and flawless execution.", rating: 5 },
-  { name: "Rajesh Karki", location: "Lalitpur", quote: "Professional team, transparent pricing, and they delivered exactly when they promised. Truly trustworthy.", rating: 5 },
+  { name: "Rabi Shah Thakuri", location: "", quote: "Very reasonable quote and the end result exceeded my expectations with high quality materials.", rating: 5 },
+  { name: "Debyaswori Shrestha Pradhan", location: "", quote: "Very good work, love it. They were professional.", rating: 5 },
+  { name: "Ganga Shrestha", location: "", quote: "Excellent service! Everyone was well-behaved and the work was satisfying. Highly recommend.", rating: 5 },
 ];
 
 const Home = () => {
@@ -74,11 +74,12 @@ const Home = () => {
                 <Link to="/gallery">View Our Work</Link>
               </Button>
             </div>
-            <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
+            <div className="mt-10 grid grid-cols-4 gap-6 max-w-md">
               {[
-                { num: "500+", label: "Projects" },
-                { num: "98%", label: "Satisfaction" },
-                { num: "8+", label: "Years Experience" },
+                { num: "6+", label: "Happy Clients" },
+                { num: "100%", label: "Satisfaction Rate" },
+                { num: "2+", label: "Years in Business" },
+                { num: "Serving", label: "Kathmandu & Bhaktapur" },
               ].map((s) => (
                 <div key={s.label}>
                   <div className="text-2xl md:text-3xl font-bold text-primary font-heading">{s.num}</div>
@@ -244,6 +245,7 @@ const Home = () => {
                 <figcaption className="mt-5 pt-5 border-t border-border">
                   <div className="font-bold text-primary">{t.name}</div>
                   <div className="text-sm text-muted-foreground">{t.location}</div>
+                  <div className="mt-2 text-xs text-secondary flex items-center gap-2"><Facebook className="w-4 h-4" /> Verified Facebook Review</div>
                 </figcaption>
               </motion.figure>
             ))}
