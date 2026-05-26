@@ -19,6 +19,7 @@ const buttonVariants = cva(
         gold: "bg-accent text-accent-foreground hover:bg-accent/90 shadow-gold font-semibold",
         cyanOutline: "border-2 border-secondary text-primary hover:bg-secondary hover:text-secondary-foreground transition-smooth font-semibold",
         navyOutline: "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-smooth font-semibold",
+        whiteNavy: "bg-white text-[#1B3A6B] hover:bg-white/90 hover:text-[#1B3A6B] shadow-card hover:shadow-gold transition-smooth font-semibold",
       },
       size: {
         default: "h-10 px-4 py-2",

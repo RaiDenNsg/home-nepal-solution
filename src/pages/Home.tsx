@@ -7,7 +7,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
 import { serviceCategories } from "@/data/services";
-import heroImg from "@/assets/hero-home.jpg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -54,70 +53,59 @@ const Home = () => {
       />
 
       {/* HERO */}
-      <section className="relative bg-gradient-hero overflow-hidden">
-        <div className="container mx-auto py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="inline-flex items-center gap-2 bg-white/80 backdrop-blur border border-secondary/20 text-primary text-sm font-medium px-4 py-2 rounded-full">
-              <MapPin className="w-4 h-4 text-secondary" /> Serving Kathmandu & Bhaktapur
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0D1F3D_0%,#1B3A6B_100%)] text-white">
+        <div className="absolute inset-0 opacity-30" aria-hidden>
+          <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-white/10 blur-3xl" />
+          <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-[#6FA8FF]/10 blur-3xl" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28 lg:py-32 text-center">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mx-auto flex max-w-4xl flex-col items-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur">
+              <MapPin className="w-4 h-4 text-accent" /> Serving Kathmandu & Bhaktapur
             </span>
-            <h1 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
+            <h1 className="mt-6 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
               Your Home Deserves <span className="text-gradient-gold">Expert Care</span>
             </h1>
-            <p className="mt-5 text-lg text-muted-foreground max-w-xl leading-relaxed">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
               Professional home renovation, construction, and interior services. From structural builds to 3D interior design — we deliver excellence every time.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-wrap justify-center gap-4">
               <Button asChild variant="hero" size="lg">
                 <Link to="/quote">Book a Service <ArrowRight className="w-4 h-4" /></Link>
               </Button>
-              <Button asChild variant="navyOutline" size="lg">
+              <Button asChild variant="whiteNavy" size="lg">
                 <Link to="/gallery">View Our Work</Link>
               </Button>
             </div>
-            <div className="mt-10 grid grid-cols-4 gap-6 max-w-md">
+            <div className="mt-8 flex w-full justify-center">
+              <div className="w-full max-w-md rounded-2xl border border-white/15 bg-white/10 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.25)] backdrop-blur-sm">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70 mb-3">Popular Services</div>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {summaryServices.map(({ icon: Icon, name }) => (
+                    <li key={name} className="flex items-center gap-3 rounded-xl bg-white/8 px-3 py-2 text-left">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-accent">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-semibold text-white">{name}</div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="mt-10 grid w-full max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
               {[
                 { num: "100+", label: "Projects Completed" },
                 { num: "100%", label: "Satisfaction Rate" },
                 { num: "2+", label: "Years in Business" },
                 { num: "Serving", label: "Kathmandu & Bhaktapur" },
               ].map((s) => (
-                <div key={s.label}>
-                  <div className="text-2xl md:text-3xl font-bold text-primary font-heading">{s.num}</div>
-                  <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.label}</div>
+                <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur-sm">
+                  <div className="text-2xl font-bold text-white font-heading md:text-3xl">{s.num}</div>
+                  <div className="mt-1 text-xs text-white/75 md:text-sm">{s.label}</div>
                 </div>
               ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative rounded-2xl overflow-hidden shadow-elegant">
-              <img
-                src={heroImg}
-                alt="Modern Nepali home built by Home Nepal Solution"
-                width={1280}
-                height={960}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-2 md:left-auto md:-right-6 bg-card border border-border rounded-2xl shadow-elegant p-5 w-[88%] md:w-80">
-              <div className="text-xs font-semibold text-secondary uppercase tracking-wider mb-3">Popular Services</div>
-              <ul className="space-y-3">
-                {summaryServices.map(({ icon: Icon, name }) => (
-                  <li key={name} className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-semibold text-primary truncate">{name}</div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </div>
           </motion.div>
         </div>
