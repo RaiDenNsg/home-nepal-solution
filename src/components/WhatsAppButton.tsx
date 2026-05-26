@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 
 export const WhatsAppButton = () => (
   <a
-    href="https://wa.me/977000000000?text=Hello%20Home%20Nepal%20Solution"
+    href="https://wa.me/9779821236868"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with us on WhatsApp"
