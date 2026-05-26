@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Target, Eye, Award, Heart, Lightbulb, Users, ShieldCheck, BadgeCheck } from "lucide-react";
+import { Target, Eye, Award, Heart, Lightbulb, ShieldCheck } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 
@@ -10,46 +10,31 @@ const values = [
   { icon: Heart, title: "Customer First", desc: "Your vision and satisfaction guide every decision we make." },
 ];
 
-const team = [
-  { name: "Bishal Adhikari", role: "Founder & Lead Engineer", initials: "BA" },
-  { name: "Sushma Karki", role: "Head of Interior Design", initials: "SK" },
-  { name: "Prakash Tamang", role: "Operations Manager", initials: "PT" },
-];
-
-const certs = ["ISO 9001:2015", "Nepal Engineers Council", "Govt. Registered Pvt. Ltd.", "Eco-Friendly Builder"];
-
 const About = () => (
   <>
     <SEO
       title="About Us | Home Nepal Solution"
       description="Learn about Home Nepal Solution Pvt. Ltd. — a trusted construction and home services company in Kathmandu and Bhaktapur."
     />
-    <PageHero title="About Home Nepal Solution" subtitle="Building homes and trust since 2017." breadcrumb="About" />
+    <PageHero title="About Home Nepal Solution" subtitle="Building homes and trust across Kathmandu & Bhaktapur" breadcrumb="About" />
 
     {/* Story */}
     <section className="py-20 bg-background">
       <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
         <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <p className="text-sm font-semibold text-secondary uppercase tracking-wider">Our Story</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-primary">A Decade of Building Better Homes</h2>
+          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-primary">Building Better Homes Since Day One</h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
-            Founded in Kathmandu in 2017, Home Nepal Solution started with a simple belief: every Nepali family deserves a home built with skill, integrity, and care. What began as a small structural team has grown into a complete home-services company serving Kathmandu and Bhaktapur.
+            Founded in Kathmandu, Home Nepal Solution started with a simple belief: every Nepali family deserves a home built with skill, integrity, and care. What began as a small structural team has grown into a complete home-services company serving Kathmandu and Bhaktapur.
           </p>
           <p className="mt-4 text-muted-foreground leading-relaxed">
-            Today, we've delivered 500+ projects — from full-scale RCC structures to elegant modular kitchens and refined finishing work. Our team of certified engineers, designers, and craftsmen treat every project as their own.
+            Today, we've delivered 100+ projects — from full-scale RCC structures to elegant modular kitchens and refined finishing work. Our team of certified engineers, designers, and craftsmen treat every project as their own.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-4">
-            <div><div className="text-3xl font-bold text-primary font-heading">500+</div><div className="text-xs text-muted-foreground mt-1">Projects Delivered</div></div>
-            <div><div className="text-3xl font-bold text-primary font-heading">8+</div><div className="text-xs text-muted-foreground mt-1">Years in Business</div></div>
-            <div><div className="text-3xl font-bold text-primary font-heading">40+</div><div className="text-xs text-muted-foreground mt-1">Team Members</div></div>
+            <div><div className="text-3xl font-bold text-primary font-heading">100+</div><div className="text-xs text-muted-foreground mt-1">Projects Completed</div></div>
+            <div><div className="text-3xl font-bold text-primary font-heading">2+</div><div className="text-xs text-muted-foreground mt-1">Years in Business</div></div>
+            <div><div className="text-3xl font-bold text-primary font-heading">10+</div><div className="text-xs text-muted-foreground mt-1">Team Members</div></div>
           </div>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative">
-          <img
-            src="https://placehold.co/500x400/E8F4FD/1B3A6B"
-            alt="Home Nepal Solution - Building Better Homes"
-            className="aspect-[4/3] rounded-2xl border border-border shadow-elegant object-cover w-full"
-          />
         </motion.div>
       </div>
     </section>
@@ -96,35 +81,11 @@ const About = () => (
     {/* Team */}
     <section className="py-20 bg-surface">
       <div className="container mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-sm font-semibold text-secondary uppercase tracking-wider flex items-center justify-center gap-2"><Users className="w-4 h-4" /> Our Team</p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold text-primary">Meet the People Behind the Work</h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {team.map((p, i) => (
-            <motion.div key={p.name} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="bg-card border border-border rounded-2xl p-8 text-center shadow-card hover:shadow-elegant transition-smooth">
-              <div className="w-24 h-24 rounded-full bg-gradient-cta text-primary-foreground flex items-center justify-center font-heading font-bold text-2xl mx-auto shadow-elegant">
-                {p.initials}
-              </div>
-              <h3 className="mt-5 font-bold text-primary text-lg">{p.name}</h3>
-              <p className="text-sm text-muted-foreground">{p.role}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* Certifications */}
-    <section className="py-20 bg-primary text-primary-foreground">
-      <div className="container mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold">Certifications & Recognitions</h2>
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          {certs.map((c) => (
-            <div key={c} className="bg-white/5 border border-white/10 rounded-xl p-5 flex flex-col items-center gap-2">
-              <BadgeCheck className="w-8 h-8 text-accent" />
-              <p className="text-sm font-medium">{c}</p>
-            </div>
-          ))}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary">Our Team</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            Our team of certified professionals is dedicated to delivering quality work on every project.
+          </p>
         </div>
       </div>
     </section>
