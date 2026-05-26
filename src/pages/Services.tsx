@@ -76,6 +76,13 @@ const Services = () => {
                   </div>
                 </div>
 
+                {cat.pricing && (
+                  <div className="mb-6 rounded-xl border border-secondary/20 bg-secondary/5 p-4">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-secondary mb-2">Pricing</div>
+                    <p className="whitespace-pre-line text-sm font-medium text-primary leading-relaxed">{cat.pricing}</p>
+                  </div>
+                )}
+
                 <div className="grid sm:grid-cols-2 gap-4">
                   {cat.services.map((s) => (
                     <article key={s.name} className="group bg-card border border-border rounded-xl p-5 hover:shadow-elegant hover:border-secondary transition-smooth">
@@ -97,6 +104,10 @@ const Services = () => {
               </motion.section>
             ))}
           </div>
+
+          <p className="mt-10 text-sm text-muted-foreground italic">
+            *Prices are estimates and may vary based on project size, materials, and location. Contact us for a free quote.
+          </p>
         </div>
       </section>
     </>
