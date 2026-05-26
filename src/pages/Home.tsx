@@ -76,7 +76,7 @@ const Home = () => {
             </div>
             <div className="mt-10 grid grid-cols-4 gap-6 max-w-md">
               {[
-                { num: "6+", label: "Happy Clients" },
+                { num: "100+", label: "Projects Completed" },
                 { num: "100%", label: "Satisfaction Rate" },
                 { num: "2+", label: "Years in Business" },
                 { num: "Serving", label: "Kathmandu & Bhaktapur" },
