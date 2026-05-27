@@ -56,7 +56,7 @@ export const AdminLayout = () => {
 
       {/* Sidebar */}
       <div
-        className={`fixed md:relative w-64 bg-[#1B3A6B] text-white transition-all duration-300 flex flex-col z-40 h-full ${
+        className={`fixed md:relative w-[220px] min-w-[220px] bg-[#1B3A6B] text-white transition-all duration-300 flex flex-col z-40 h-full ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         } md:translate-x-0`}
       >
@@ -84,7 +84,7 @@ export const AdminLayout = () => {
               <button
                 key={item.path}
                 onClick={() => navigate(item.path)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors whitespace-nowrap ${
                   isActive
                     ? "bg-[#00B4D8] text-white"
                     : "text-slate-300 hover:bg-[#2a4a7c]"
@@ -92,7 +92,7 @@ export const AdminLayout = () => {
                 title={!sidebarOpen ? item.label : ""}
               >
                 <Icon size={20} />
-                {sidebarOpen && <span>{item.label}</span>}
+                {sidebarOpen && <span className="whitespace-nowrap">{item.label}</span>}
               </button>
             );
           })}
