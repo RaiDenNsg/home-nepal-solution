@@ -97,7 +97,13 @@ const Quote = () => {
     });
 
     if (!result.success) {
-      setSubmitError(result.error || "Something went wrong");
+      setSubmitError(
+        typeof result.error === 'string'
+          ? result.error
+          : result.error?.message
+          || result.error?.details
+          || "Something went wrong. Please try again."
+      );
       return;
     }
 
