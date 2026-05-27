@@ -78,30 +78,18 @@ const About = () => (
       </div>
     </section>
 
-    {/* Team */}
-    <section className="pt-16 pb-0 bg-background">
-      <div className="container mx-auto">
-        <div className="rounded-3xl bg-[#1B3A6B] px-6 py-16 text-white shadow-card md:px-10">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-3xl md:text-4xl font-bold">Meet Our Team</h2>
-            <p className="mt-4 text-white/85 leading-relaxed text-base md:text-lg">
-              A dedicated group of certified engineers, designers, and craftsmen serving Kathmandu &amp; Bhaktapur with pride.
-            </p>
+    {/* Leadership */}
+    <section className="bg-background py-16">
+      <div className="container mx-auto text-center">
+        <h2 className="text-3xl md:text-4xl font-bold text-primary">Our Leadership</h2>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {[
-                "Certified Engineers",
-                "Expert Designers",
-                "Skilled Craftsmen",
-              ].map((badge) => (
-                <span
-                  key={badge}
-                  className="rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-white backdrop-blur-sm"
-                >
-                  {badge}
-                </span>
-              ))}
+        <div className="mt-8 flex justify-center">
+          <div className="w-full max-w-[200px] rounded-2xl border border-border bg-card p-5 text-center shadow-sm">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1B3A6B] text-white font-bold text-lg">
+              RS
             </div>
+            <h3 className="mt-4 text-lg font-semibold text-primary">Rukmani Shah</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Chairperson</p>
           </div>
         </div>
       </div>

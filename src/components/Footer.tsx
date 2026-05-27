@@ -15,8 +15,8 @@ export const Footer = () => {
           </p>
           <div className="flex gap-3 mt-5">
             {[
-              { Icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-              { Icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+              { Icon: Facebook, href: "https://www.facebook.com/share/17sW1hjubi/", label: "Facebook" },
+              { Icon: Instagram, href: "https://www.instagram.com/homenepalsolution/", label: "Instagram" },
               { Icon: MessageCircle, href: "https://wa.me/9779821236868", label: "WhatsApp" },
             ].map(({ Icon, href, label }) => (
               <a
