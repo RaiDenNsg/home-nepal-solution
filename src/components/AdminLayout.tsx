@@ -28,6 +28,7 @@ export const AdminLayout = () => {
       }
     };
 
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -56,9 +57,10 @@ export const AdminLayout = () => {
 
       {/* Sidebar */}
       <div
-        className={`fixed md:relative w-[220px] min-w-[220px] bg-[#1B3A6B] text-white transition-all duration-300 flex flex-col z-40 h-full ${
+        className={`fixed md:relative w-[220px] min-w-[220px] bg-[#1B3A6B] text-white transition-all duration-300 flex flex-col z-40 h-full will-change-auto ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         } md:translate-x-0`}
+        style={{ transform: "translate3d(0, 0, 0)" }}
       >
         {/* Logo Area */}
         <div className="p-6 border-b border-[#00B4D8]">
