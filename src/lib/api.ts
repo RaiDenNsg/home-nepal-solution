@@ -33,8 +33,12 @@ export async function submitContact(data: {
 
     await notifyAdmin('contact', data)
     return { success: true }
-  } catch (err) {
-    return { success: false, error: err instanceof Error ? err.message : String(err) }
+  } catch (error: any) {
+    console.error('Submit error:', error)
+    return {
+      success: false,
+      error: error?.message || error?.toString() || 'Unknown error'
+    }
   }
 }
 
