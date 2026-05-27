@@ -79,13 +79,30 @@ const About = () => (
     </section>
 
     {/* Team */}
-    <section className="py-20 bg-surface">
+    <section className="pt-16 pb-0 bg-background">
       <div className="container mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary">Our Team</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            Our team of certified professionals is dedicated to delivering quality work on every project.
-          </p>
+        <div className="rounded-3xl bg-[#1B3A6B] px-6 py-16 text-white shadow-card md:px-10">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="text-3xl md:text-4xl font-bold">Meet Our Team</h2>
+            <p className="mt-4 text-white/85 leading-relaxed text-base md:text-lg">
+              A dedicated group of certified engineers, designers, and craftsmen serving Kathmandu &amp; Bhaktapur with pride.
+            </p>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {[
+                "Certified Engineers",
+                "Expert Designers",
+                "Skilled Craftsmen",
+              ].map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-white backdrop-blur-sm"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
