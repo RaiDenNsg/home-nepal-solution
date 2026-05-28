@@ -97,6 +97,7 @@ const Quote = () => {
     });
 
     if (!result.success) {
+      window.alert('Error: ' + JSON.stringify(result.error));
       setSubmitError(
         typeof result.error === 'string'
           ? result.error
