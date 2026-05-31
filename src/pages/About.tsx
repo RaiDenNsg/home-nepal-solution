@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Target, Eye, Award, Heart, Lightbulb, ShieldCheck } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
+import chairpersonImg from "@/assets/chairperson.jpg";
 
 const values = [
   { icon: Award, title: "Quality", desc: "Premium materials, certified craftsmanship, no compromises." },
@@ -85,9 +86,7 @@ const About = () => (
 
         <div className="mt-8 flex justify-center">
           <div className="w-full max-w-[200px] rounded-2xl border border-border bg-card p-5 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1B3A6B] text-white font-bold text-lg">
-              RS
-            </div>
+            <img src={chairpersonImg} alt="Rukmani Shah" className="w-24 h-24 rounded-full object-cover object-top mx-auto" />
             <h3 className="mt-4 text-lg font-semibold text-primary">Rukmani Shah</h3>
             <p className="mt-1 text-sm text-muted-foreground">Chairperson</p>
           </div>
