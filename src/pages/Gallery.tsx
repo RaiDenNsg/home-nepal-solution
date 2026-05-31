@@ -29,7 +29,7 @@ const Gallery = () => {
     <>
       <SEO
         title="Our Work | Home Nepal Solution"
-        description="Real projects by our team in Kathmandu and Bhaktapur."
+        description="Real projects by our team in Kathmandu, Bhaktapur & Lalitpur."
       />
       <section className="bg-[#F8FAFB] py-16 sm:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,7 +37,7 @@ const Gallery = () => {
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-white/70">Gallery</p>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Our Work</h1>
             <p className="mx-auto mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-              Real projects by our team in Kathmandu &amp; Bhaktapur
+              Real projects by our team in Kathmandu, Bhaktapur &amp; Lalitpur
             </p>
           </div>
 
@@ -68,7 +68,7 @@ const Gallery = () => {
                 <Film className="mx-auto h-16 w-16 text-cyan-500 sm:h-20 sm:w-20" strokeWidth={1.75} />
                 <h2 className="mt-6 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">See Our Work in Action</h2>
                 <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-                  We document every project on Instagram. Follow us to see real renovations, construction work, and interior designs by our team in Kathmandu &amp; Bhaktapur.
+                  We document every project on Instagram. Follow us to see real renovations, construction work, and interior designs by our team in Kathmandu, Bhaktapur &amp; Lalitpur.
                 </p>
 
                 <div className="mt-8 flex flex-wrap justify-center gap-3">

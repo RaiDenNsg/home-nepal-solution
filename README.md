@@ -1,6 +1,6 @@
 # Home Nepal Solution Pvt. Ltd.
 
-Official website for Home Nepal Solution Pvt. Ltd. — Professional construction and home services in Kathmandu & Bhaktapur, Nepal.
+Official website for Home Nepal Solution Pvt. Ltd. — Professional construction and home services in Kathmandu, Bhaktapur & Lalitpur, Nepal.
 
 ## Tech Stack
 

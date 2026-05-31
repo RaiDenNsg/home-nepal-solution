@@ -14,9 +14,9 @@ const About = () => (
   <>
     <SEO
       title="About Us | Home Nepal Solution"
-      description="Learn about Home Nepal Solution Pvt. Ltd. — a trusted construction and home services company in Kathmandu and Bhaktapur."
+      description="Learn about Home Nepal Solution Pvt. Ltd. — a trusted construction and home services company in Kathmandu, Bhaktapur & Lalitpur."
     />
-    <PageHero title="About Home Nepal Solution" subtitle="Building homes and trust across Kathmandu & Bhaktapur" breadcrumb="About" />
+    <PageHero title="About Home Nepal Solution" subtitle="Building homes and trust across Kathmandu, Bhaktapur & Lalitpur" breadcrumb="About" />
 
     {/* Story */}
     <section className="py-20 bg-background">
@@ -25,7 +25,7 @@ const About = () => (
           <p className="text-sm font-semibold text-secondary uppercase tracking-wider">Our Story</p>
           <h2 className="mt-2 text-3xl md:text-4xl font-bold text-primary">Building Better Homes Since Day One</h2>
           <p className="mt-5 text-muted-foreground leading-relaxed">
-            Founded in Kathmandu, Home Nepal Solution started with a simple belief: every Nepali family deserves a home built with skill, integrity, and care. What began as a small structural team has grown into a complete home-services company serving Kathmandu and Bhaktapur.
+            Founded in Kathmandu, Home Nepal Solution started with a simple belief: every Nepali family deserves a home built with skill, integrity, and care. What began as a small structural team has grown into a complete home-services company serving Kathmandu, Bhaktapur & Lalitpur.
           </p>
           <p className="mt-4 text-muted-foreground leading-relaxed">
             Today, we've delivered 100+ projects — from full-scale RCC structures to elegant modular kitchens and refined finishing work. Our team of certified engineers, designers, and craftsmen treat every project as their own.

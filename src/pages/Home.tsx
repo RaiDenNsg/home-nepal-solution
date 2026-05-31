@@ -49,7 +49,7 @@ const Home = () => {
     <>
       <SEO
         title="Home Nepal Solution | Construction & Home Services in Kathmandu"
-        description="Professional home renovation, construction, interior design and roofing services across Kathmandu and Bhaktapur. Built for quality, comfort, and durability."
+        description="Professional home renovation, construction, interior design and roofing services across Kathmandu, Bhaktapur & Lalitpur. Built for quality, comfort, and durability."
       />
 
       {/* HERO */}
@@ -61,7 +61,7 @@ const Home = () => {
         <div className="relative mx-auto max-w-6xl px-6 py-20 md:py-28 lg:py-32 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mx-auto flex max-w-4xl flex-col items-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur">
-              <MapPin className="w-4 h-4 text-accent" /> Serving Kathmandu & Bhaktapur
+              <MapPin className="w-4 h-4 text-accent" /> Serving Kathmandu, Bhaktapur & Lalitpur
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
               Your Home Deserves <span className="text-gradient-gold">Expert Care</span>
@@ -99,7 +99,7 @@ const Home = () => {
                 { num: "100+", label: "Projects Completed" },
                 { num: "100%", label: "Satisfaction Rate" },
                 { num: "2+", label: "Years in Business" },
-                { num: "Serving", label: "Kathmandu & Bhaktapur" },
+                { num: "Serving", label: "Kathmandu, Bhaktapur & Lalitpur" },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-5 backdrop-blur-sm">
                   <div className="text-2xl font-bold text-white font-heading md:text-3xl">{s.num}</div>

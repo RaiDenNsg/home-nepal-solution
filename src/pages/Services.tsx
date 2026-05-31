@@ -16,7 +16,7 @@ const Services = () => {
     <>
       <SEO
         title="Our Services | Home Nepal Solution"
-        description="Explore our full range of construction, interior, roofing, plumbing and electrical services in Kathmandu and Bhaktapur."
+        description="Explore our full range of construction, interior, roofing, plumbing and electrical services in Kathmandu, Bhaktapur & Lalitpur."
       />
       <PageHero title="Our Services" subtitle="End-to-end home services delivered by certified professionals." breadcrumb="Services" />
 

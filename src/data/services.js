@@ -16,9 +16,9 @@ export const serviceCategories = [
     pricing: "From NPR 1,800/sq.ft",
     services: [
       { name: "I-Beam Structures", desc: "High-strength steel I-beam fabrication and installation.", icon: Hammer },
-      { name: "RCC Beam Construction", desc: "Reinforced concrete beams for multi-storey builds.", icon: Layers },
+      { name: "RCC Frame Structure", desc: "Reinforced concrete beams for multi-storey builds.", icon: Layers },
       { name: "Lightweight Structures", desc: "Modular and prefabricated lightweight building solutions.", icon: Building2 },
-      { name: "CGI Roofing", desc: "Corrugated galvanized iron roofing installation.", icon: CloudRain },
+      { name: "Renovations and Remodeling", desc: "Corrugated galvanized iron roofing installation.", icon: CloudRain },
       { name: "UPVC Roofing", desc: "Weather-resistant UPVC roofing systems.", icon: CloudRain },
     ],
   },

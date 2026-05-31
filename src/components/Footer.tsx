@@ -11,7 +11,7 @@ export const Footer = () => {
           <Logo variant="light" />
           <p className="mt-4 font-heading font-semibold text-accent">Build better. Live stronger.</p>
           <p className="mt-3 text-sm text-primary-foreground/80 leading-relaxed">
-            Professional home renovation, construction, interior, and roofing services across Kathmandu and Bhaktapur.
+            Professional home renovation, construction, interior, and roofing services across Kathmandu, Bhaktapur & Lalitpur.
           </p>
           <div className="flex gap-3 mt-5">
             {[
