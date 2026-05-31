@@ -86,7 +86,7 @@ const About = () => (
 
         <div className="mt-8 flex justify-center">
           <div className="w-full max-w-[200px] rounded-2xl border border-border bg-card p-5 text-center shadow-sm">
-            <img src={chairpersonImg} alt="Rukmani Shah" className="w-24 h-24 rounded-full object-cover object-top mx-auto" />
+            <img src={chairpersonImg} alt="Rukmani Shah" className="w-32 h-32 rounded-full object-cover object-top mx-auto" />
             <h3 className="mt-4 text-lg font-semibold text-primary">Rukmani Shah</h3>
             <p className="mt-1 text-sm text-muted-foreground">Chairperson</p>
           </div>
