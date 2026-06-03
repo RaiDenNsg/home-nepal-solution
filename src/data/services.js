@@ -13,7 +13,7 @@ export const serviceCategories = [
     title: "Structural & Construction",
     short: "Strong foundations and durable structures built to last.",
     color: "primary",
-    pricing: "From NPR 1,800/sq.ft",
+    pricing: "Lightweight Structure from NPR 1,800/sq.ft\nI-Beam Steel Structure from NPR 3,400/sq.ft",
     services: [
       { name: "I-Beam Structures", desc: "High-strength steel I-beam fabrication and installation.", icon: Hammer },
       { name: "RCC Frame Structure", desc: "Reinforced concrete beams for multi-storey builds.", icon: Layers },
@@ -43,7 +43,7 @@ export const serviceCategories = [
     title: "Interior & Finishing",
     short: "End-to-end interior design and premium finishing.",
     color: "accent",
-    pricing: "False ceiling from NPR 800/sq.ft\nTiles & flooring from NPR 250/sq.ft\nPainting from NPR 45/sq.ft",
+    pricing: "False ceiling from NPR 100/sq.ft\nTiles & flooring from NPR 250/sq.ft\nPainting from NPR 45/sq.ft",
     services: [
       { name: "2D & 3D Interior Design", desc: "Photorealistic 3D visualizations before we build.", icon: PaintBucket },
       { name: "Modular Kitchen", desc: "Custom modular kitchens with clever storage.", icon: ChefHat },
@@ -71,7 +71,7 @@ export const serviceCategories = [
     title: "Roofing & Waterproofing",
     short: "Keep your home dry with expert sealing solutions.",
     color: "secondary",
-    pricing: "From NPR 400/sq.ft",
+    pricing: "From NPR 500/sq.ft",
     services: [
       { name: "Polycarbonate Roofing", desc: "Lightweight, UV-resistant polycarbonate sheets.", icon: CloudRain },
       { name: "Waterproofing & Seepage", desc: "Long-lasting waterproof coatings and seepage repair.", icon: Shield },
