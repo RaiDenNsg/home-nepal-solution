@@ -75,6 +75,7 @@ export const serviceCategories = [
     services: [
       { name: "Polycarbonate Roofing", desc: "Lightweight, UV-resistant polycarbonate sheets.", icon: CloudRain },
       { name: "Waterproofing & Seepage", desc: "Long-lasting waterproof coatings and seepage repair.", icon: Shield },
+      { name: "Toughened Glass", desc: "High-strength toughened glass installation for doors, windows, and partitions.", icon: Sparkles },
     ],
   },
 ];
