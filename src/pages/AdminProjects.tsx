@@ -121,7 +121,7 @@ export const AdminProjects = () => {
                 className="mt-1 block w-full rounded border px-3 py-2"
               >
                 <option>Structural & Construction</option>
-                <option>Windows & Doors</option>
+                <option>Windows, Doors & Glass</option>
                 <option>Interior & Finishing</option>
                 <option>Essential Services</option>
                 <option>Roofing & Waterproofing</option>
