@@ -17,7 +17,14 @@ import { submitQuote } from "@/lib/api";
 const step1Schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   phone: z.string().trim().min(7, "Enter a valid phone").max(20),
-  email: z.string().trim().email("Invalid email").max(255),
+  email: z.preprocess(
+    (value) => {
+      if (typeof value !== "string") return value;
+      const trimmed = value.trim();
+      return trimmed === "" ? undefined : trimmed;
+    },
+    z.string().email("Invalid email").max(255).optional()
+  ),
   district: z.string().trim().min(2, "Please enter your district").max(100),
 });
 
@@ -174,7 +181,7 @@ const Quote = () => {
                           {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone.message}</p>}
                         </div>
                         <div>
-                          <Label htmlFor="q-email">Email</Label>
+                          <Label htmlFor="q-email">Email (optional)</Label>
                           <Input id="q-email" type="email" autoComplete="email" {...register("email")} />
                           {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
                         </div>
