@@ -255,6 +255,7 @@ export const AdminQuotes = () => {
                       <TableHead className="text-slate-700">Services</TableHead>
                       <TableHead className="text-slate-700">Budget</TableHead>
                       <TableHead className="text-slate-700">Timeline</TableHead>
+                      <TableHead className="text-slate-700">Description</TableHead>
                       <TableHead className="text-slate-700">Reference Images</TableHead>
                       <TableHead className="text-slate-700">Status</TableHead>
                       <TableHead className="text-slate-700">Date</TableHead>
@@ -311,6 +312,9 @@ export const AdminQuotes = () => {
                         </TableCell>
                         <TableCell className="text-slate-600">
                           {quote.timeline || "—"}
+                        </TableCell>
+                        <TableCell className="text-slate-600">
+                          {quote.description || "—"}
                         </TableCell>
                         <TableCell>
                           {renderReferenceImages(quote) || <span className="text-slate-600">—</span>}
@@ -412,6 +416,10 @@ export const AdminQuotes = () => {
                           <p className="text-xs text-slate-500 uppercase font-semibold">Timeline</p>
                           <p className="text-slate-600">{quote.timeline || "—"}</p>
                         </div>
+                      </div>
+                      <div>
+                        <p className="text-xs text-slate-500 uppercase font-semibold">Description</p>
+                        <p className="text-slate-600">{quote.description || "—"}</p>
                       </div>
                       {renderReferenceImages(quote)}
                       <div>
