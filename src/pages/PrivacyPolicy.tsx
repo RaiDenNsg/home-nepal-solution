@@ -96,6 +96,8 @@ const PrivacyPolicy = () => {
               We do not sell, rent, or share your personal data with third parties for marketing. Information is only used to help us respond to your request and support your project needs.
             </p>
           </motion.div>
+
+          <p className="text-center text-sm text-muted-foreground">Last Updated: June 2026</p>
         </div>
       </section>
     </>
