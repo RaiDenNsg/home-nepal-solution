@@ -51,6 +51,7 @@ export const Footer = () => {
             <li><Link to="/gallery" className="hover:text-accent transition-smooth">Projects</Link></li>
             <li><Link to="/contact" className="hover:text-accent transition-smooth">Contact</Link></li>
             <li><Link to="/quote" className="hover:text-accent transition-smooth">Get a Quote</Link></li>
+            <li><Link to="/privacy-policy" className="hover:text-accent transition-smooth">Privacy Policy</Link></li>
           </ul>
         </div>
 
