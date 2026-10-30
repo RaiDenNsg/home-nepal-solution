@@ -54,7 +54,18 @@ export async function submitQuote(data: {
   referenceImages?: File[]
 }): Promise<Result> {
   try {
+    const quoteId = crypto.randomUUID()
+    const paths: string[] = []
+
+    if (data.referenceImages?.length) {
+      for (const file of data.referenceImages) {
+        const { path } = await uploadQuoteReference(file, quoteId)
+        paths.push(path)
+      }
+    }
+
     const payload = {
+      id: quoteId,
       name: data.name,
       phone: data.phone ?? null,
       email: data.email ?? null,
@@ -63,33 +74,14 @@ export async function submitQuote(data: {
       budget_range: data.budget_range ?? null,
       timeline: data.timeline ?? null,
       description: data.description ?? null,
+      reference_image_paths: paths.length ? paths : null,
     }
 
-    const { data: quote, error } = await supabase
+    const { error } = await supabase
       .from('quote_requests')
       .insert([payload])
-      .select('id')
-      .single()
 
     if (error) return { success: false, error }
-
-    const quoteId = quote?.id
-
-    if (data.referenceImages?.length && quoteId) {
-      const paths: string[] = []
-
-      for (const file of data.referenceImages) {
-        const { path } = await uploadQuoteReference(file, quoteId)
-        paths.push(path)
-      }
-
-      const { error: updateError } = await supabase
-        .from('quote_requests')
-        .update({ reference_image_paths: paths })
-        .eq('id', quoteId)
-
-      if (updateError) return { success: false, error: updateError }
-    }
 
     await notifyAdmin('quote', data)
     return { success: true }
