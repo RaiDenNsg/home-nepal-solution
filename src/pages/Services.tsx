@@ -94,7 +94,7 @@ const Services = () => {
                           <h3 className="font-bold text-primary mb-1">{s.name}</h3>
                           <p className="text-sm text-muted-foreground mb-4">{s.desc}</p>
                           <Button asChild variant="cyanOutline" size="sm">
-                            <Link to="/quote">Request This Service <ArrowRight className="w-3 h-3" /></Link>
+                            <Link to={`/quote?service=${encodeURIComponent(s.name)}`}>Request This Service <ArrowRight className="w-3 h-3" /></Link>
                           </Button>
                         </div>
                       </div>

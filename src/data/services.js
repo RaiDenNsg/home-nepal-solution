@@ -16,9 +16,9 @@ export const serviceCategories = [
     pricing: "Lightweight Structure from NPR 1,800/sq.ft\nI-Beam Steel Structure from NPR 3,400/sq.ft",
     services: [
       { name: "I-Beam Structures", desc: "High-strength steel I-beam fabrication and installation.", icon: Hammer },
-      { name: "RCC Frame Structure", desc: "Reinforced concrete beams for multi-storey builds.", icon: Layers },
+      { name: "RCC Frame Structure", desc: "Reinforced concrete frame construction for multi-storey builds.", icon: Layers },
       { name: "Lightweight Structures", desc: "Modular and prefabricated lightweight building solutions.", icon: Building2 },
-      { name: "Renovations and Remodeling", desc: "Corrugated galvanized iron roofing installation.", icon: CloudRain },
+      { name: "Renovations and Remodeling", desc: "Complete renovation and remodeling for homes and commercial spaces.", icon: CloudRain },
       { name: "UPVC Roofing", desc: "Weather-resistant UPVC roofing systems.", icon: CloudRain },
     ],
   },

@@ -1,5 +1,6 @@
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
+import { useSearchParams } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
@@ -25,7 +26,9 @@ const step1Schema = z.object({
     },
     z.string().email("Invalid email").max(255).optional()
   ),
-  district: z.string().trim().min(2, "Please enter your district").max(100),
+  district: z.enum(["Kathmandu", "Bhaktapur", "Lalitpur", "Hetauda"], {
+    errorMap: () => ({ message: "Please select your district" }),
+  }),
 });
 
 const step2Schema = z.object({
@@ -46,6 +49,7 @@ const budgets = ["Under NPR 1 Lakh", "NPR 1–5 Lakh", "NPR 5–15 Lakh", "NPR 1
 const timelines = ["ASAP (within 2 weeks)", "Within 1 month", "1–3 months", "3–6 months", "Just exploring"];
 
 const Quote = () => {
+  const [searchParams] = useSearchParams();
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -60,6 +64,17 @@ const Quote = () => {
   const { register, handleSubmit, trigger, watch, setValue, formState: { errors, isSubmitting } } = form;
 
   const selectedServices = watch("services") || [];
+
+  useEffect(() => {
+    const requestedService = searchParams.get("service");
+    const matchingService = requestedService
+      ? serviceCategories.flatMap((category) => category.services).find((service) => service.name === requestedService)
+      : undefined;
+
+    if (matchingService) {
+      setValue("services", [matchingService.name], { shouldValidate: true });
+    }
+  }, [searchParams, setValue]);
 
   const handleReferenceImagesChange = (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
@@ -187,7 +202,13 @@ const Quote = () => {
                         </div>
                         <div>
                           <Label htmlFor="q-district">Location / District</Label>
-                          <Input id="q-district" placeholder="e.g. Kathmandu" {...register("district")} />
+                          <select id="q-district" {...register("district")} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" defaultValue="">
+                            <option value="" disabled>Select location</option>
+                            <option value="Kathmandu">Kathmandu</option>
+                            <option value="Bhaktapur">Bhaktapur</option>
+                            <option value="Lalitpur">Lalitpur</option>
+                            <option value="Hetauda">Hetauda</option>
+                          </select>
                           {errors.district && <p className="text-xs text-destructive mt-1">{errors.district.message}</p>}
                         </div>
                       </div>
